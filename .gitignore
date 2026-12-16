@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+dist/*.zip
 __pycache__/
 *.pyc
 *.pyo
