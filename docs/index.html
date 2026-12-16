@@ -842,22 +842,32 @@
 
     <!-- Interactive Live Browser EAA Scanner -->
     <section id="scanner-section" class="section" aria-labelledby="scanner-heading">
+      <div id="scanner"></div>
       <div class="container">
         <div class="section-header">
           <h2 id="scanner-heading">Live Browser EAA / EN 301 549 Scanner</h2>
-          <p>Paste any HTML document or checkout snippet below. Scanning runs locally in your browser using <code>DOMParser</code>—nothing leaves your machine.</p>
+          <p><strong>Browser Mode: Paste HTML Source | Need to scan a live URL? Use the zero-dependency Local CLI (no browser CORS limits).</strong></p>
+          <p style="margin-top:6px;">Paste any HTML document or checkout snippet below. Scanning runs 100% locally in your browser using <code>DOMParser</code>—nothing leaves your machine and no external CORS fetch is attempted.</p>
         </div>
 
         <div class="scanner-grid">
           <div class="card">
-            <label class="field-label" for="html-input">Raw HTML Document to Audit</label>
-            <p class="field-help">Test the preloaded defective Shopify/SaaS checkout snippet, paste your own storefront HTML, or load the compliant reference template.</p>
+            <label class="field-label" for="html-input">Raw HTML Document to Audit (Browser Mode)</label>
+            <p class="field-help">Test the preloaded defective Shopify/SaaS checkout snippet, paste your own storefront HTML (<code>Ctrl+U</code> &rarr; Copy), or load the compliant reference template.</p>
             <textarea id="html-input" class="code-input" spellcheck="false" aria-describedby="scanner-status-live"></textarea>
 
             <div class="scanner-toolbar">
               <button type="button" id="btn-scan" class="btn btn-primary">Scan HTML Now</button>
               <button type="button" id="btn-load-defective" class="btn btn-outline">Load Defective Shopify/SaaS Checkout Demo</button>
               <button type="button" id="btn-load-compliant" class="btn btn-outline">Load Compliant Demo</button>
+            </div>
+
+            <div style="margin-top:16px; padding:12px 14px; background:var(--navy-950); color:#f8fafc; border-radius:var(--radius-md); border:1px solid var(--navy-700); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="min-width:0; flex:1 1 320px;">
+                <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#94a3b8; margin-bottom:4px;">Need to scan a live URL? Zero-Dependency Local CLI (No CORS Limits)</div>
+                <code id="live-url-cli-text" style="font-family:var(--font-mono); font-size:0.86rem; color:#bae6fd; word-break:break-all;">python -m src.eaa_shield.scanner https://your-site.com --format agency-html</code>
+              </div>
+              <button type="button" id="btn-copy-live-cli" class="btn btn-secondary" style="padding:8px 14px; font-size:0.84rem; white-space:nowrap;">Copy Live-URL CLI</button>
             </div>
           </div>
 
@@ -967,8 +977,8 @@
                 <strong>Locked in Free Browser Preview</strong>
                 <span style="font-size:0.88rem; color:var(--slate-600);">Unlock 1-click Print-PDF Executive Report export, unlimited client white-labeling, and full remediation playbooks.</span>
                 <div class="lock-actions">
-                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Unlock Pro ($29)</button>
-                  <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Agency White-Label ($59)</button>
+                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Unlock Pro on Gumroad ($29)</button>
+                  <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Agency White-Label on Gumroad ($59)</button>
                 </div>
               </div>
             </div>
@@ -1001,8 +1011,8 @@
                 <strong>Locked Pro Automation &amp; Legal Pack</strong>
                 <span style="font-size:0.88rem; color:var(--slate-600);">Download complete Annex V <code>.html</code> / <code>.md</code> statements, GitHub Actions CI Compliance Gate YAML, and n8n Drift Monitor JSON.</span>
                 <div class="lock-actions">
-                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Get Pro Kit ($29)</button>
-                  <button type="button" class="btn btn-outline js-checkout-trigger" data-tier="agency">Get Agency Kit ($59)</button>
+                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Get Pro Kit on Gumroad ($29)</button>
+                  <button type="button" class="btn btn-outline js-checkout-trigger" data-tier="agency">Get Agency Kit on Gumroad ($59)</button>
                 </div>
               </div>
             </div>
@@ -1013,6 +1023,7 @@
 
     <!-- Pricing Cards -->
     <section id="pricing-section" class="section" aria-labelledby="pricing-heading">
+      <div id="pricing"></div>
       <div class="container">
         <div class="section-header">
           <h2 id="pricing-heading">Simple One-Time Pricing (No Subscriptions)</h2>
@@ -1052,7 +1063,7 @@
               <li>GitHub Actions Compliance Gate YAML (<code>eaa-gate.yml</code>)</li>
               <li>n8n Accessibility Drift Monitor JSON workflow</li>
             </ul>
-            <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Buy Pro Kit — $29</button>
+            <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Buy Pro Kit on Gumroad — $29</button>
           </div>
 
           <!-- Tier 3: Agency Kit -->
@@ -1070,7 +1081,7 @@
               <li>High-converting client pitch &amp; compliance checklist</li>
               <li>Commercial rights to sell €500–€2,000+ client audits</li>
             </ul>
-            <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Buy Agency Kit — $59</button>
+            <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Buy Agency Kit on Gumroad — $59</button>
           </div>
         </div>
       </div>
@@ -1100,15 +1111,23 @@
   </main>
 
   <footer class="site-footer dark-surface">
-    <div class="container footer-inner">
-      <div>
-        <strong>EAA-Shield</strong> — Zero-Dependency EU Accessibility Act (EN 301 549) Toolkit.
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>EAA-Shield</strong> — Zero-Dependency EU Accessibility Act (EN 301 549) Toolkit.
+        </div>
+        <nav aria-label="Footer navigation" style="display:flex; gap:18px; flex-wrap:wrap;">
+          <a href="#scanner-section">Live Scanner</a>
+          <a href="#pricing-section">Pricing</a>
+          <a href="./shopify-eaa-compliance-checklist.html">Shopify EAA Checklist</a>
+          <a href="./wordpress-eaa-compliance-checklist.html">WordPress EAA Checklist</a>
+          <a href="./saas-eu-accessibility-act-checklist.html">SaaS EAA Checklist</a>
+          <a id="footer-repo-link" href="https://github.com/">Source Repository</a>
+        </nav>
       </div>
-      <div style="display:flex; gap:18px; flex-wrap:wrap;">
-        <a href="#scanner-section">Live Scanner</a>
-        <a href="#pricing-section">Pricing</a>
-        <a id="footer-repo-link" href="https://github.com/">Source Repository</a>
-      </div>
+      <p style="margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(148, 163, 184, 0.2); font-size:0.84rem; color:#cbd5e1;">
+        Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.
+      </p>
     </div>
   </footer>
 
@@ -1116,15 +1135,15 @@
   <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3 id="modal-title">Checkout Link Being Finalized</h3>
+        <h3 id="modal-title">Gumroad Checkout Link Being Finalized</h3>
         <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">Close</button>
       </div>
       <div id="modal-body-content" style="font-size:0.95rem; color:var(--navy-800);">
-        <p>Live Polar.sh / Gumroad checkout for <strong id="modal-tier-label">Pro Kit ($29)</strong> is currently set to <code>#pending-setup</code> while merchant verification completes.</p>
+        <p>Live Gumroad checkout for <strong id="modal-tier-label">Pro Kit ($29)</strong> is currently set to <code>#pending-setup</code> while merchant verification completes.</p>
         <p><strong>If you are the maintainer / operator:</strong></p>
         <ol style="padding-left:20px; margin:0 0 14px;">
           <li>Open <code>docs/checkout-config.js</code> in the repository.</li>
-          <li>Replace <code>proCheckoutUrl</code> and <code>agencyCheckoutUrl</code> with your live Polar.sh or Gumroad product URLs.</li>
+          <li>Replace <code>proCheckoutUrl</code> and <code>agencyCheckoutUrl</code> with your live Gumroad product URLs.</li>
           <li>Run the local Python CLI to verify the bundle:
             <code style="display:block; margin-top:6px; padding:8px 10px; background:var(--slate-100); border-radius:6px; font-family:var(--font-mono); font-size:0.82rem;">python -m src.eaa_shield.scanner checkout.html --format agency-html</code>
           </li>
@@ -1756,17 +1775,23 @@
       agencyInput.addEventListener("input", renderWhiteLabelPreview);
       clientInput.addEventListener("input", renderWhiteLabelPreview);
 
-      // Copy CLI button
-      var btnCopyCli = document.getElementById("btn-copy-cli");
-      var cliText = document.getElementById("cli-command-text").textContent;
-      btnCopyCli.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(cliText).then(function () {
-            btnCopyCli.textContent = "Copied!";
-            setTimeout(function () { btnCopyCli.textContent = "Copy Command"; }, 1800);
-          });
-        }
-      });
+      // Copy CLI buttons
+      function bindCopyButton(btnId, codeId, defaultLabel) {
+        var btn = document.getElementById(btnId);
+        var codeEl = document.getElementById(codeId);
+        if (!btn || !codeEl) return;
+        btn.addEventListener("click", function () {
+          var text = codeEl.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied!";
+              setTimeout(function () { btn.textContent = defaultLabel; }, 1800);
+            });
+          }
+        });
+      }
+      bindCopyButton("btn-copy-cli", "cli-command-text", "Copy Command");
+      bindCopyButton("btn-copy-live-cli", "live-url-cli-text", "Copy Live-URL CLI");
 
       // Safe Checkout Handler & Accessible Modal
       var modal = document.getElementById("checkout-modal");

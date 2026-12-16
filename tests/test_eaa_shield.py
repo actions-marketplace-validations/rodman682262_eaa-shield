@@ -112,6 +112,12 @@ COMPLIANT_HTML = """<!DOCTYPE html>
 """
 
 
+EXPECTED_DISCLAIMER = (
+    "Disclaimer: Automated technical pre-check only; "
+    "does not constitute legal advice or guaranteed EU EAA compliance."
+)
+
+
 class TestEAAShield(unittest.TestCase):
     def test_defective_html_catches_12_plus_rules_and_scores_below_65(self) -> None:
         result = scan_html(DEFECTIVE_HTML, target="defective.html")
@@ -150,6 +156,8 @@ class TestEAAShield(unittest.TestCase):
         self.assertIn("2019/882", report_html)
         self.assertIn("Before (Detected Markup)", report_html)
         self.assertIn("After (Recommended Remediation)", report_html)
+        self.assertIn(EXPECTED_DISCLAIMER, report_html)
+        self.assertIn("manual keyboard-only", report_html)
 
     def test_annex_v_statement_markdown_and_html(self) -> None:
         result = scan_html(DEFECTIVE_HTML, target="https://shop.example.eu")
@@ -165,6 +173,7 @@ class TestEAAShield(unittest.TestCase):
         self.assertIn("Screen Reader Verification", md_stmt)
         self.assertIn("Keyboard-Only Navigation", md_stmt)
         self.assertIn("does not constitute legal certification", md_stmt)
+        self.assertIn(EXPECTED_DISCLAIMER, md_stmt)
 
         html_stmt = render_annex_v_statement(
             result,
@@ -176,6 +185,8 @@ class TestEAAShield(unittest.TestCase):
         self.assertIn("2019/882", html_stmt)
         self.assertIn("Annex V", html_stmt)
         self.assertIn("Mandatory Manual Assistive-Technology Verification Checklist", html_stmt)
+        self.assertIn(EXPECTED_DISCLAIMER, html_stmt)
+        self.assertIn("manual assistive-tech testing", html_stmt)
 
     def test_templates_valid(self) -> None:
         n8n_path = ROOT_DIR / "templates" / "n8n-eaa-drift-monitor.json"
@@ -245,6 +256,18 @@ class TestEAAShield(unittest.TestCase):
             self.assertTrue(stmt_file.is_file())
             self.assertIn("Test Agency", report_file.read_text(encoding="utf-8"))
             self.assertIn("Annex V", stmt_file.read_text(encoding="utf-8"))
+
+    def test_github_action_manifest_valid(self) -> None:
+        action_path = ROOT_DIR / "action.yml"
+        self.assertTrue(action_path.is_file(), "Root action.yml must exist")
+        action_text = action_path.read_text(encoding="utf-8")
+        self.assertIn('name: "EAA-Shield EU Accessibility Act Gate"', action_text)
+        self.assertIn("runs:", action_text)
+        self.assertIn('using: "composite"', action_text)
+        self.assertIn("actions/setup-python@v5", action_text)
+        self.assertIn("python -m src.eaa_shield.scanner", action_text)
+        self.assertIn("GITHUB_STEP_SUMMARY", action_text)
+        self.assertIn("Gumroad", action_text)
 
     def test_autonomy_loop_bootstrap_constraint_ok(self) -> None:
         status = autonomy_loop.run_cycle(sync_checkout=False)

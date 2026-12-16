@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update Sitemap URL to match your live GitHub Pages URL when deploying.
+Sitemap: https://eaa-shield.github.io/sitemap.xml

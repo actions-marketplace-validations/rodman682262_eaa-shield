@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS EU Accessibility Act (EAA) Readiness Checklist — EAA-Shield</title>
+  <meta name="description" content="SaaS EU Accessibility Act (Directive 2019/882 &amp; EN 301 549) readiness checklist covering onboarding forms, dashboard table headers (&lt;th&gt;), keyboard tabindex (9.2.4.3), PR GitHub Action gates (action.yml), and client-ready PDF audit reports.">
+  <style>
+    :root {
+      --navy-950: #020617;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --blue-600: #2563eb;
+      --blue-400: #38bdf8;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+      --amber-800: #92400e;
+      --amber-200: #fde68a;
+      --amber-50: #fffbeb;
+      --crimson-800: #991b1b;
+      --crimson-200: #fecaca;
+      --crimson-50: #fef2f2;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--navy-800);
+      background-color: var(--slate-50);
+    }
+
+    :focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+    .dark-surface :focus-visible { outline-color: var(--blue-400); }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 1000;
+      padding: 10px 18px;
+      background: var(--emerald-600);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+    }
+    .skip-link:focus { top: 16px; }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      background-color: var(--navy-900);
+      color: var(--white);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--slate-200);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--white); text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 48px 0 54px;
+      border-bottom: 4px solid var(--emerald-500);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 3.3vw, 2.55rem);
+      line-height: 1.2;
+      color: var(--white);
+    }
+    .hero p {
+      margin: 0 0 24px;
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background-color: var(--emerald-600); color: var(--white); }
+    .btn-primary:hover { background-color: var(--emerald-700); }
+    .btn-secondary { background-color: var(--navy-800); color: var(--white); border-color: #64748b; }
+    .btn-secondary:hover { background-color: var(--navy-700); }
+
+    .section { padding: 48px 0; }
+    .section-alt {
+      background-color: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.65rem; color: var(--navy-900); line-height: 1.25; }
+    h3 { margin: 0 0 8px; font-size: 1.18rem; color: var(--navy-900); }
+
+    .checklist-grid { display: grid; gap: 20px; margin-top: 24px; }
+    .check-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .clause-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .badge-critical { background: var(--crimson-50); color: var(--crimson-800); border: 1px solid var(--crimson-200); }
+    .badge-serious { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .badge-moderate { background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-200); }
+    .badge-pass { background: var(--emerald-50); color: var(--emerald-800); border: 1px solid #a7f3d0; }
+
+    pre.code-block {
+      margin: 12px 0 0;
+      padding: 14px 16px;
+      background: var(--navy-950);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--slate-200); border-radius: var(--radius-md); margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; background: var(--white); }
+    thead th { background: var(--navy-900); color: var(--white); padding: 12px 14px; font-weight: 700; }
+    tbody td { padding: 12px 14px; border-top: 1px solid var(--slate-200); vertical-align: top; }
+    tbody tr:nth-child(even) { background: var(--slate-50); }
+
+    .cta-panel {
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-top: 16px;
+    }
+    .cta-panel h2, .cta-panel p { color: var(--white); }
+    .cta-panel p { color: #cbd5e1; max-width: 720px; }
+
+    .site-footer {
+      background: var(--navy-900);
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .site-footer a { color: #bae6fd; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header dark-surface">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand" href="./index.html">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2 L28 7 V15 C28 22.5 22.8 27.8 16 30 C9.2 27.8 4 22.5 4 15 V7 Z" fill="#10b981"/>
+            <path d="M11.5 16.2 L14.8 19.5 L21.2 12.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>EAA-SHIELD</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="./index.html#scanner">Live HTML Scanner</a></li>
+          <li><a href="./index.html#pricing">Pro &amp; Agency Kits</a></li>
+          <li><a href="./shopify-eaa-compliance-checklist.html">Shopify Checklist</a></li>
+          <li><a href="./wordpress-eaa-compliance-checklist.html">WordPress Checklist</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero dark-surface" aria-labelledby="page-title">
+      <div class="container">
+        <span class="eyebrow">SaaS Engineering &amp; Enterprise Procurement • EN 301 549</span>
+        <h1 id="page-title">SaaS EU Accessibility Act (EAA) Readiness Checklist</h1>
+        <p>
+          EU enterprise buyers and consumer-facing SaaS teams increasingly require EN 301 549 readiness during security and procurement reviews. Eliminate onboarding, dashboard, and keyboard blockers early—and enforce compliance on every pull request.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./index.html#scanner">Scan Rendered App HTML Now</a>
+          <a class="btn btn-secondary" href="./index.html#pricing">Get CI Gate &amp; PDF Report Kit ($29)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="checklist-heading">
+      <div class="container">
+        <h2 id="checklist-heading">5 SaaS EAA Engineering &amp; Delivery Controls</h2>
+        <p>Map your sign-up flows, analytics tables, CI pipelines, and procurement documentation directly to EN 301 549.</p>
+
+        <div class="checklist-grid">
+          <article class="check-card">
+            <span class="clause-badge badge-critical">EN 301 549 Clauses 9.1.3.1 / 9.3.3.2 / 9.1.3.5</span>
+            <h3>1. Accessible SaaS Onboarding &amp; Billing Forms</h3>
+            <p>
+              Every sign-up, SSO fallback, API key creation, and billing form control must have a programmatically bound <code>&lt;label&gt;</code> (not placeholder-only text) plus valid <code>autocomplete</code> hints on identity and organization fields so keyboard and assistive-tech users can onboard without friction.
+            </p>
+            <pre class="code-block"><code>&lt;label for="org-name"&gt;Company or workspace name&lt;/label&gt;
+&lt;input id="org-name" type="text" name="organization" autocomplete="organization" required&gt;</code></pre>
+          </article>
+
+          <article class="check-card">
+            <span class="clause-badge badge-serious">EN 301 549 Clause 9.1.3.1 (Data Tables)</span>
+            <h3>2. Dashboard &amp; Billing Tables with <code>&lt;th&gt;</code> Headers</h3>
+            <p>
+              SaaS usage dashboards, invoice histories, and audit logs rendered with <code>&lt;table&gt;</code> markup must include semantic <code>&lt;thead&gt;</code> and <code>&lt;th scope="col"&gt;</code> (or <code>scope="row"</code>) cells rather than plain <code>&lt;td&gt;</code> rows, allowing screen readers to announce column context per cell.
+            </p>
+            <pre class="code-block"><code>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Invoice&lt;/th&gt;&lt;th scope="col"&gt;Amount&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;#INV-204&lt;/td&gt;&lt;td&gt;€99.00&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+          </article>
+
+          <article class="check-card">
+            <span class="clause-badge badge-moderate">EN 301 549 Clause 9.2.4.3 (WCAG 2.4.3)</span>
+            <h3>3. Clean Keyboard Focus Order (Zero Positive <code>tabindex</code>)</h3>
+            <p>
+              Modals, multi-step onboarding wizards, and settings drawers frequently break keyboard navigation when developers inject positive <code>tabindex="1"</code> or <code>tabindex="2"</code> attributes. Rely on natural DOM order and use <code>tabindex="0"</code> or <code>-1</code> only where WAI-ARIA widgets require it.
+            </p>
+            <pre class="code-block"><code>&lt;!-- Avoid positive tabindex="2"; place controls in logical DOM order instead --&gt;
+&lt;button type="submit"&gt;Continue to Workspace&lt;/button&gt;</code></pre>
+          </article>
+
+          <article class="check-card">
+            <span class="clause-badge badge-pass">CI/CD • PR GitHub Action Gate (<code>action.yml</code>)</span>
+            <h3>4. Automated PR GitHub Action Gates (<code>action.yml</code> / CI Workflow)</h3>
+            <p>
+              Stop regressions before merge. Wire a zero-dependency GitHub Actions gate (via <code>action.yml</code> or <code>templates/eaa-compliance-gate.yml</code>) to run deterministic EN 301 549 checks on built static/SSR HTML snapshots and fail pull requests when scores fall below your threshold.
+            </p>
+            <pre class="code-block"><code>python -m src.eaa_shield.scanner dist/index.html --fail-under 85 --format agency-html --output eaa-pr-report.html</code></pre>
+          </article>
+
+          <article class="check-card">
+            <span class="clause-badge badge-pass">Procurement • Print-PDF &amp; Annex V Deliverables</span>
+            <h3>5. Client-Ready Print-PDF Audit Reports &amp; Annex V Statements</h3>
+            <p>
+              Enterprise customers and compliance officers rarely read raw JSON scanner logs. Export a self-contained Print-PDF Executive Audit Report (<code>--format agency-html</code>) alongside a Directive (EU) 2019/882 Annex V Accessibility Statement to accelerate procurement questionnaires.
+            </p>
+            <pre class="code-block"><code>python -m src.eaa_shield.scanner https://app.your-saas.eu --format agency-html --output saas-eaa-audit.html --generate-statement</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="saas-table-heading">
+      <div class="container">
+        <h2 id="saas-table-heading">SaaS EAA Readiness Summary</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">SaaS Area</th>
+                <th scope="col">EN 301 549 Mapping</th>
+                <th scope="col">What Fails Procurement Audits</th>
+                <th scope="col">Recommended Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sign-Up &amp; Checkout Forms</td>
+                <td>9.1.3.1, 9.3.3.2, 9.1.3.5</td>
+                <td>Missing <code>&lt;label&gt;</code> or <code>autocomplete</code></td>
+                <td>PR HTML Scan + Keyboard Pass</td>
+              </tr>
+              <tr>
+                <td>Usage &amp; Billing Tables</td>
+                <td>9.1.3.1</td>
+                <td>Data tables built without <code>&lt;th&gt;</code> headers</td>
+                <td>Component Audit + DOM Scan</td>
+              </tr>
+              <tr>
+                <td>Wizards &amp; Modals</td>
+                <td>9.2.4.3, 9.2.4.7</td>
+                <td>Positive <code>tabindex &gt; 0</code> or suppressed focus rings</td>
+                <td>PR Gate + Manual Tab Walkthrough</td>
+              </tr>
+              <tr>
+                <td>Release &amp; Security Docs</td>
+                <td>EU 2019/882 Annex V</td>
+                <td>No executive PDF summary or Annex V draft</td>
+                <td><code>--format agency-html</code> + Annex V</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cta-panel dark-surface">
+          <h2>Verify Your SaaS HTML Locally or in the Browser</h2>
+          <p>
+            Paste your rendered sign-up or dashboard HTML into our 100% client-side browser scanner, or use the zero-dependency Python 3.12 CLI to scan live staging URLs without browser CORS limits.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="./index.html#scanner">Test HTML in Free Scanner</a>
+            <a class="btn btn-secondary" href="./index.html#pricing">Get Pro ($29) or Agency ($59) Kit</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark-surface">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>EAA-Shield</strong> — Zero-Dependency EU Accessibility Act (EN 301 549) Toolkit.
+        </div>
+        <nav aria-label="Footer navigation" style="display:flex; gap:18px; flex-wrap:wrap;">
+          <a href="./index.html#scanner">Live Scanner</a>
+          <a href="./index.html#pricing">Pricing</a>
+          <a href="./shopify-eaa-compliance-checklist.html">Shopify Checklist</a>
+          <a href="./wordpress-eaa-compliance-checklist.html">WordPress Checklist</a>
+          <a href="./saas-eu-accessibility-act-checklist.html">SaaS Checklist</a>
+        </nav>
+      </div>
+      <p style="margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(148, 163, 184, 0.2); font-size:0.84rem; color:#cbd5e1;">
+        Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -27,9 +27,9 @@
   - **$29 Pro Kit**（Single SaaS / Freelancer）：完整離線 Pro 報告套件、Annex V 聲明生成器、CI/CD GitHub Action 範本、n8n 監控 JSON。
   - **$59 Agency Unlimited White-Label Kit**：可自訂代理商名稱與客戶品牌標頭的無限客戶白牌 PDF 報告生成權限與 SOP 手冊（`dist/eaa-shield-pro-kit-v1.0.0.zip`）。
 - **$0 自然分發渠道（Distribution First）**：
-  1. **零預付 MoR 市集／直連結帳**：Gumroad Discover（內置搜尋流量，10%＋手續費）與 Polar.sh（開發者友好，5%＋$0.50，自動處理歐盟 VAT）。
-  2. **GitHub 開源生態**：公開儲存庫搭配精準 Topics（`european-accessibility-act`、`wcag`、`en-301-549`、`a11y`、`n8n`）及 GitHub Pages 免費靜態體驗頁。
-  3. **價值優先社群發佈草稿**：`r/webdev`、`r/shopify`、`r/freelance`、`Show HN`（預先寫妥於 `scratch/distribution_drafts.md`，須獲 Rodman 確認後方可發佈）。
+  1. **零預付單一 MoR 平台（Gumroad）**：統一單用 **Gumroad**（$0 月費、自帶 Gumroad Discover 搜尋流量，自動處理歐盟 VAT）。
+  2. **GitHub 開源生態 ＋ GitHub Marketplace**：公開儲存庫搭配 `action.yml` 上架 GitHub Marketplace（免費引流至 Pro Kit），配合 GitHub Pages 免費靜態體驗頁。
+  3. **高意圖靜態 SEO 導流頁**：於 `docs/` 建立針對 Shopify、WordPress 及 SaaS EAA Compliance Checklist 的靜態長尾搜尋頁，零封號風險自動獲客（不採用個人 Reddit 帳號硬推銷）。
 - **驗證成功指標（Target Metrics）**：
   1. `>= 100` 次自然瀏覽（Organic Views）
   2. `>= 10` 次掃描器實際執行或 GitHub Stars

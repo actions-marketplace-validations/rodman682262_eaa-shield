@@ -77,10 +77,54 @@ python -m src.eaa_shield.scanner https://client-store.example.com \
 
 ---
 
-## Pro / Agency Kit Contents
+## GitHub Marketplace Action (`action.yml`)
+
+Gate pull requests and deployments directly in GitHub Actions using the composite action (`action.yml`):
+
+```yaml
+name: EAA Accessibility Gate
+on: [pull_request]
+
+jobs:
+  eaa-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run EAA-Shield Gate
+        id: eaa
+        uses: <owner>/eaa-shield@v1
+        with:
+          target: "docs/index.html"
+          fail_under: "85"
+          output_report: "eaa-report.html"
+
+      - name: Upload EAA-Shield Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eaa-report
+          path: ${{ steps.eaa.outputs.report_path }}
+```
+
+### Action Inputs & Outputs
+- **Inputs**:
+  - `target` (required, default `"docs/index.html"`): Local HTML file path or `http(s)` URL to scan.
+  - `fail_under` (optional, default `"85"`): Minimum EAA Readiness Score required to pass.
+  - `output_report` (optional, default `"eaa-report.html"`): Path to write the HTML audit report.
+- **Outputs**:
+  - `score`: Computed EAA Readiness Score (`0–100`).
+  - `report_path`: Path to the generated HTML report.
+
+---
+
+## Pro / Agency Kit Contents & Distribution
+
+Available via **GitHub Marketplace (`action.yml`)** for CI/CD gating and **Gumroad** for the full turnkey **EAA-Shield Pro / Agency Kit**.
 
 Package everything cleanly with `python src/build_release.py` to generate `dist/eaa-shield-pro-kit-v1.0.0.zip` and sample deliverables:
 
+- `action.yml` — GitHub Marketplace composite action for automated EN 301 549 PR gating
 - `src/eaa_shield/scanner.py` — Core 18-rule EN 301 549 CLI scanner (`text`, `json`, `agency-html`)
 - `src/eaa_shield/pro_kit.py`:
   - `render_agency_html_report()` — White-label client audit report with `@media print` CSS for 1-click PDF export, EU 2019/882 risk overview, EN 301 549 clause table, and before/after code snippets
@@ -93,4 +137,6 @@ Package everything cleanly with `python src/build_release.py` to generate `dist/
 
 ## Automated vs. Manual Audit Disclaimer
 
-> **Important:** Automated DOM/HTML scanning can only verify deterministic structural rules (roughly 30–40% of WCAG 2.2 AA). EAA-Shield is a **baseline pre-audit and regression-monitoring tool** and does **not** constitute legal certification under Directive (EU) 2019/882 or EN 301 549. Always complete manual keyboard-only testing, screen-reader verification (NVDA/VoiceOver/JAWS), and color contrast checks before publishing a formal Annex V conformance claim.
+> **Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.**
+>
+> Automated DOM/HTML scanning can only verify deterministic structural rules (roughly 30–40% of WCAG 2.2 AA). Always complete manual keyboard-only testing, screen-reader verification (NVDA/VoiceOver/JAWS), and color contrast checks before publishing a formal Directive (EU) 2019/882 / EN 301 549 Annex V conformance claim.

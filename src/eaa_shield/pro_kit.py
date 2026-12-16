@@ -331,6 +331,12 @@ def render_agency_html_report(
       font-size: 0.85rem;
       color: var(--muted);
     }}
+    .disclaimer p {{
+      margin: 0 0 8px;
+    }}
+    .disclaimer p:last-child {{
+      margin-bottom: 0;
+    }}
     .empty-pass {{
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -423,11 +429,12 @@ def render_agency_html_report(
       {"".join(finding_cards)}
 
       <aside class="disclaimer">
-        <strong>Audit Scope &amp; Legal Disclaimer:</strong> Prepared by <strong>{esc_agency}</strong> using
+        <p><strong>Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.</strong></p>
+        <p><strong>Audit Scope &amp; Manual Verification:</strong> Prepared by <strong>{esc_agency}</strong> using
         EAA-Shield automated baseline rules. Automated scanning detects deterministic DOM and structural defects
         (approximately 30–40% of total WCAG 2.2 AA criteria) and does <em>not</em> replace manual keyboard-only
         navigation, screen-reader testing (NVDA/VoiceOver/JAWS), or visual contrast/cognitive review required
-        for formal EN 301 549 certification.
+        for formal EN 301 549 certification.</p>
       </aside>
     </main>
   </div>
@@ -504,6 +511,8 @@ If you encounter accessibility barriers on `{result.target}` or require informat
 If you do not receive a satisfactory response within your national statutory timeframe, you may escalate to your competent **Member State Market Surveillance / Enforcement Authority** under Directive (EU) 2019/882.
 
 ## 6. Legal & Methodology Disclaimer
+**Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.**
+
 This statement was drafted from an **automated baseline pre-audit** executed by EAA-Shield. Automated scanning checks deterministic HTML/DOM structure only and **does not constitute legal certification or complete EN 301 549 compliance** without the manual assistive-technology verification above.
 """
 
@@ -559,6 +568,12 @@ This statement was drafted from an **automated baseline pre-audit** executed by 
       margin-top: 24px;
       font-size: 0.92rem;
     }}
+    .disclaimer p {{
+      margin: 0 0 8px;
+    }}
+    .disclaimer p:last-child {{
+      margin-bottom: 0;
+    }}
   </style>
 </head>
 <body>
@@ -597,8 +612,9 @@ This statement was drafted from an **automated baseline pre-audit** executed by 
     to your competent Member State Market Surveillance Authority under Directive (EU) 2019/882.</p>
 
     <aside class="disclaimer">
-      <strong>Legal &amp; Methodology Disclaimer:</strong> Generated from an automated baseline pre-audit by EAA-Shield.
-      Automated scanning does not constitute legal certification or full EN 301 549 conformance without manual assistive-tech testing.
+      <p><strong>Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.</strong></p>
+      <p><strong>Manual Verification Notice:</strong> Generated from an automated baseline pre-audit by EAA-Shield.
+      Automated scanning does not constitute legal certification or full EN 301 549 conformance without manual assistive-tech testing.</p>
     </aside>
   </main>
 </body>

@@ -2,7 +2,7 @@
 
 **Organization:** Demo EU Checkout Store GmbH  
 **Service / Target Scanned:** `https://demo-shop.example.eu/checkout`  
-**Assessment Timestamp (UTC):** 2026-12-16T03:01:44+00:00  
+**Assessment Timestamp (UTC):** 2026-12-16T17:06:07+00:00  
 **Feedback Contact:** accessibility@demo-shop.example.eu
 
 ---
@@ -57,4 +57,6 @@ If you encounter accessibility barriers on `https://demo-shop.example.eu/checkou
 If you do not receive a satisfactory response within your national statutory timeframe, you may escalate to your competent **Member State Market Surveillance / Enforcement Authority** under Directive (EU) 2019/882.
 
 ## 6. Legal & Methodology Disclaimer
+**Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.**
+
 This statement was drafted from an **automated baseline pre-audit** executed by EAA-Shield. Automated scanning checks deterministic HTML/DOM structure only and **does not constitute legal certification or complete EN 301 549 compliance** without the manual assistive-technology verification above.

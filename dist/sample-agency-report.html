@@ -220,6 +220,12 @@
       font-size: 0.85rem;
       color: var(--muted);
     }
+    .disclaimer p {
+      margin: 0 0 8px;
+    }
+    .disclaimer p:last-child {
+      margin-bottom: 0;
+    }
     .empty-pass {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
@@ -256,7 +262,7 @@
       <div>
         <div class="eyebrow">Nordic Digital Studio — Executive Compliance Report</div>
         <h1>EU Accessibility Act (2019/882) &amp; EN 301 549 Pre-Audit</h1>
-        <div>Client: <strong>Demo EU Checkout Store</strong> &middot; Target: <code>https://demo-shop.example.eu/checkout</code> &middot; Scanned: 2026-12-16T03:01:44+00:00</div>
+        <div>Client: <strong>Demo EU Checkout Store</strong> &middot; Target: <code>https://demo-shop.example.eu/checkout</code> &middot; Scanned: 2026-12-16T17:06:07+00:00</div>
       </div>
       <button type="button" class="print-btn" onclick="window.print()">Export PDF</button>
     </header>
@@ -330,11 +336,12 @@
 }</code></pre></div></div></article>
 
       <aside class="disclaimer">
-        <strong>Audit Scope &amp; Legal Disclaimer:</strong> Prepared by <strong>Nordic Digital Studio</strong> using
+        <p><strong>Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance.</strong></p>
+        <p><strong>Audit Scope &amp; Manual Verification:</strong> Prepared by <strong>Nordic Digital Studio</strong> using
         EAA-Shield automated baseline rules. Automated scanning detects deterministic DOM and structural defects
         (approximately 30–40% of total WCAG 2.2 AA criteria) and does <em>not</em> replace manual keyboard-only
         navigation, screen-reader testing (NVDA/VoiceOver/JAWS), or visual contrast/cognitive review required
-        for formal EN 301 549 certification.
+        for formal EN 301 549 certification.</p>
       </aside>
     </main>
   </div>

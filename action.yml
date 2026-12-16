@@ -1,0 +1,86 @@
+name: "EAA-Shield EU Accessibility Act Gate"
+description: "Automated EN 301 549 / WCAG 2.2 AA HTML pre-audit gate for EU Accessibility Act (2019/882) readiness."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  target:
+    description: "Local HTML file path or http(s) URL to scan."
+    required: true
+    default: "docs/index.html"
+  fail_under:
+    description: "Minimum EAA Readiness Score (0-100) required to pass the compliance gate."
+    required: false
+    default: "85"
+  output_report:
+    description: "Output file path for the generated agency HTML audit report."
+    required: false
+    default: "eaa-report.html"
+
+outputs:
+  score:
+    description: "Computed EAA Readiness Score (0-100)."
+    value: ${{ steps.eaa-scan.outputs.score }}
+  report_path:
+    description: "Path to the generated HTML audit report."
+    value: ${{ steps.eaa-scan.outputs.report_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Run EAA-Shield EN 301 549 Pre-Audit Gate
+      id: eaa-scan
+      shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail_under }}
+        INPUT_OUTPUT_REPORT: ${{ inputs.output_report }}
+      run: |
+        set +e
+        python -m src.eaa_shield.scanner "$INPUT_TARGET" \
+          --fail-under "$INPUT_FAIL_UNDER" \
+          --format agency-html \
+          --output "$INPUT_OUTPUT_REPORT"
+        SCAN_EXIT=$?
+        set -e
+
+        SCORE=$(python -c '
+        import pathlib, re, sys
+        p = pathlib.Path(sys.argv[1])
+        text = p.read_text(encoding="utf-8") if p.is_file() else ""
+        m = re.search(r"metric-value[^>]*>(\d+)/100", text)
+        print(m.group(1) if m else "0")
+        ' "$INPUT_OUTPUT_REPORT")
+
+        echo "score=${SCORE}" >> "$GITHUB_OUTPUT"
+        echo "report_path=${INPUT_OUTPUT_REPORT}" >> "$GITHUB_OUTPUT"
+
+        if [ "$SCAN_EXIT" -eq 0 ]; then
+          STATUS_LABEL="PASS"
+        else
+          STATUS_LABEL="FAIL"
+        fi
+
+        {
+          echo "### EAA-Shield EU Accessibility Act Gate (${STATUS_LABEL})"
+          echo ""
+          echo "| Metric | Value |"
+          echo "| :--- | :--- |"
+          echo "| Target | \`${INPUT_TARGET}\` |"
+          echo "| EAA Readiness Score | **${SCORE}/100** |"
+          echo "| Threshold (\`fail_under\`) | ${INPUT_FAIL_UNDER} |"
+          echo "| Report Path | \`${INPUT_OUTPUT_REPORT}\` |"
+          echo ""
+          echo "> Disclaimer: Automated technical pre-check only; does not constitute legal advice or guaranteed EU EAA compliance."
+          echo ""
+          echo "Need white-label client PDF reports, Directive (EU) 2019/882 Annex V accessibility statements, and n8n drift monitoring? Explore the [EAA-Shield Pro Kit on Gumroad](https://gumroad.com)."
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        exit "$SCAN_EXIT"
