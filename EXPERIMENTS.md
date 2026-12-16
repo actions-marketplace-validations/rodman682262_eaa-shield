@@ -40,3 +40,11 @@
 - **實際數據**：Views: `__` | Scans/Stars: `__` | Sales: `$__`
 - **失敗根因分類**：`[ ] 流量獲取失敗 (Traffic)` / `[ ] 產品價值主張不足 (Offer)` / `[ ] 結帳與信任摩擦 (Conversion)`
 - **決策（OODA）**：執行 **1 次** 基於數據的精準修正，或 **立即 KILL 本專案** 並啟動全新方向（如高剛需 B2B 合規／自動化微工具）。
+
+---
+
+## 3. 備案實驗：EXP-002 Pivot Plan（若 EXP-001 於 2026-12-19 11:00 未達標即啟動）
+
+- **觸發條件**：`autonomy_loop.py` 於 `2026-12-19T11:00:00+08:00` 偵測到 `gross_rev_usd == $0.00`，自動生成 `scratch/postmortem_EXP-001.md` 並標記啟動 `EXP-002`。
+- **Pivot 方向**：**EU AI Act（Article 50 透明度標示）＋ GDPR Consent-Mode v2 靜態合規檢查器與 Agency 報告套件**（或 **Shopify/WooCommerce 自動發票合規 PDF 產生器**），複用同一套「零依賴 Python 3.12 CLI ＋ GitHub Action ＋ Gumroad $29/$59 白牌報告」商業引擎。
+- **$0 驗證指標（72h）**：`>= 150` Views、`>= 15` CLI/Action 執行、`>= $29.00` 首筆實收。

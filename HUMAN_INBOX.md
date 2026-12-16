@@ -11,3 +11,11 @@
 ## INBOX-002：GitHub 公開託管與 Release — 【已完成 ✅】
 - 已自動建立公開儲存庫 `https://github.com/rodman682262/eaa-shield`、啟用 GitHub Pages（`https://rodman682262.github.io/eaa-shield/`）、發佈 `v1.0.0` Release，並寫入 `.env` 的 `PUBLIC_LANDING_URL`。
 - （選填）如需將 `action.yml` 額外發佈至 GitHub Marketplace，可於 Repo 頁面點擊「Draft a release / Publish Action to Marketplace」一鍵勾選即可。
+
+## INBOX-003：Awesome Lists 開源工具收錄 PR（一鍵批核）
+- **原因**：向第三方公開儲存庫發起 Pull Request 屬外部狀態變更，需 Rodman 批核才可送出。
+- **已備妥清單與條目草稿**（詳見 [scratch/awesome_pr_drafts.md](file:///d:/test%20for%20money%20auto/scratch/awesome_pr_drafts.md)）：
+  1. `sdras/awesome-actions`（28.5k⭐）— 加入 `EAA-Shield`（Testing / Code Quality）
+  2. `brunopulis/awesome-a11y`（2.0k⭐）— 加入 `EAA-Shield`（Automated Testing / CLI）
+  3. `lukeslp/awesome-accessibility`（126⭐）— 加入 `EAA-Shield`（EN 301 549 / EAA Auditing）
+- **批核方式**：回覆「批准送出 Awesome PR」即可由代理執行 Fork & PR（零洗版、嚴格遵守各庫 `CONTRIBUTING.md`）。

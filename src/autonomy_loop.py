@@ -6,6 +6,8 @@ import argparse
 import datetime as dt
 import json
 import re
+import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -16,7 +18,9 @@ ENV_PATH = ROOT_DIR / ".env"
 CHECKOUT_CONFIG_PATH = ROOT_DIR / "docs" / "checkout-config.js"
 STATUS_PATH = ROOT_DIR / "scratch" / "loop_status.json"
 DEFAULT_REPO_URL = "https://github.com/"
+DEFAULT_GH_REPO = "rodman682262/eaa-shield"
 HARD_MAX_ITERATIONS = 10
+POSTMORTEM_PATH = ROOT_DIR / "scratch" / "postmortem_EXP-001.md"
 
 
 def _parse_money(text: str, label: str) -> float:
@@ -88,6 +92,91 @@ def _extract_kill_deadline(experiments_text: str) -> str | None:
     return match.group(1) if match else None
 
 
+def _resolve_gh_cli() -> str | None:
+    found = shutil.which("gh")
+    if found:
+        return found
+    win_default = Path(r"C:\Program Files\GitHub CLI\gh.exe")
+    return str(win_default) if win_default.is_file() else None
+
+
+def _gh_api_json(gh_bin: str, endpoint: str) -> dict[str, object]:
+    try:
+        proc = subprocess.run(
+            [gh_bin, "api", endpoint],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            data = json.loads(proc.stdout)
+            if isinstance(data, dict):
+                return data
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        pass
+    return {}
+
+
+def _fetch_github_traffic(repo_slug: str = DEFAULT_GH_REPO) -> dict[str, int]:
+    """Fetch real views, clones, and stars from GitHub API via gh CLI."""
+    gh_bin = _resolve_gh_cli()
+    if not gh_bin:
+        return {"views": 0, "unique_views": 0, "clones": 0, "stars": 0, "ok": 0}
+    views_data = _gh_api_json(gh_bin, f"repos/{repo_slug}/traffic/views")
+    clones_data = _gh_api_json(gh_bin, f"repos/{repo_slug}/traffic/clones")
+    repo_data = _gh_api_json(gh_bin, f"repos/{repo_slug}")
+    if not views_data and not repo_data:
+        return {"views": 0, "unique_views": 0, "clones": 0, "stars": 0, "ok": 0}
+    return {
+        "views": int(views_data.get("count", 0) or 0),
+        "unique_views": int(views_data.get("uniques", 0) or 0),
+        "clones": int(clones_data.get("count", 0) or 0),
+        "stars": int(repo_data.get("stargazers_count", 0) or 0),
+        "ok": 1,
+    }
+
+
+def _update_ledger_traffic(ledger_text: str, traffic: dict[str, int]) -> None:
+    if not traffic.get("ok") or not LEDGER_PATH.exists():
+        return
+    paid_match = re.search(r"(\d+)\s+paid conversions", ledger_text)
+    paid_count = paid_match.group(1) if paid_match else "0"
+    new_line = (
+        f"- **Traffic / Leads / Free Scans Tracked**: "
+        f"`{traffic['views']} views ({traffic['unique_views']} unique) / "
+        f"{traffic['clones']} clones / {traffic['stars']} stars / "
+        f"{paid_count} paid conversions`"
+    )
+    updated = re.sub(
+        r"^- \*\*Traffic / Leads / Free Scans Tracked\*\*:.*$",
+        new_line,
+        ledger_text,
+        flags=re.MULTILINE,
+    )
+    if updated != ledger_text:
+        LEDGER_PATH.write_text(updated, encoding="utf-8")
+
+
+def _write_postmortem_if_due(
+    now: dt.datetime,
+    traffic: dict[str, int],
+    gross_rev_usd: float,
+) -> None:
+    if POSTMORTEM_PATH.exists():
+        return
+    POSTMORTEM_PATH.parent.mkdir(parents=True, exist_ok=True)
+    body = (
+        "# EXP-001 72-Hour Post-Mortem (Auto-Triggered)\n\n"
+        f"- **Triggered At**: `{now.isoformat()}`\n"
+        f"- **Actual Metrics**: Views: `{traffic['views']}` (`{traffic['unique_views']}` unique) | "
+        f"Clones: `{traffic['clones']}` | Stars: `{traffic['stars']}` | Gross Sales: `${gross_rev_usd:.2f}`\n"
+        "- **Next Action (EXP-002 Pivot Ready)**: See `EXPERIMENTS.md` Section 3 (`EXP-002`: EU AI Act / GDPR Consent-Mode v2 Pre-Audit & Agency Kit).\n"
+    )
+    POSTMORTEM_PATH.write_text(body, encoding="utf-8")
+
+
 def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
     """Execute one OODA observation and validation cycle."""
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
@@ -121,6 +210,13 @@ def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
     if sync_checkout:
         sync_info = _sync_checkout_config(env_values)
 
+    repo_url = env_values.get("GITHUB_REPO_URL", "") or DEFAULT_GH_REPO
+    repo_slug = repo_url.replace("https://github.com/", "").strip("/") or DEFAULT_GH_REPO
+    traffic = _fetch_github_traffic(repo_slug)
+    _update_ledger_traffic(ledger_text, traffic)
+    if kill_or_postmortem_due:
+        _write_postmortem_if_due(now, traffic, gross_rev_usd)
+
     pending_human_gates: list[str] = []
     if not env_values.get("CHECKOUT_URL_PRO"):
         pending_human_gates.append("CHECKOUT_URL_PRO")
@@ -144,6 +240,7 @@ def run_cycle(sync_checkout: bool = False) -> dict[str, object]:
             "release_zip_exists": zip_exists,
         },
         "artifacts_ready": artifacts_ready,
+        "traffic": traffic,
         "pending_human_gates": pending_human_gates,
         "checkout_sync": sync_info,
     }

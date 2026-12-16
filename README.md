@@ -2,7 +2,19 @@
 
 **Zero-dependency EU Accessibility Act (Directive 2019/882) & EN 301 549 / WCAG 2.2 AA Scanner, White-Label Agency Report & Annex V Statement Generator.**
 
+> **[Try Free Browser Scanner](https://rodman682262.github.io/eaa-shield/)** · **[Get Pro ($29) / Agency White-Label ($59) Kit](https://rodmankkk.gumroad.com/l/hzropv)** · **[v1.0.0 Release](https://github.com/rodman682262/eaa-shield/releases/tag/v1.0.0)**
+
 Built in pure **Python 3.12 stdlib** (zero `pip` or `npm` dependencies) for EU/US freelance developers, Shopify/Webflow agencies, and SaaS founders who need fast, repeatable pre-audits, CI PR gates, and client-ready compliance deliverables.
+
+### 1-Click Copy: GitHub Actions PR Compliance Gate
+```yaml
+- name: Run EAA-Shield Compliance Gate
+  uses: rodman682262/eaa-shield@v1.0.0
+  with:
+    target: "docs/index.html"
+    fail_under: "85"
+    output_report: "eaa-report.html"
+```
 
 ---
 
@@ -93,7 +105,7 @@ jobs:
 
       - name: Run EAA-Shield Gate
         id: eaa
-        uses: <owner>/eaa-shield@v1
+        uses: rodman682262/eaa-shield@v1.0.0
         with:
           target: "docs/index.html"
           fail_under: "85"
@@ -120,7 +132,7 @@ jobs:
 
 ## Pro / Agency Kit Contents & Distribution
 
-Available via **GitHub Marketplace (`action.yml`)** for CI/CD gating and **Gumroad** for the full turnkey **EAA-Shield Pro / Agency Kit**.
+Available via **GitHub Marketplace (`action.yml`)** for CI/CD gating and **[Gumroad ($29 Pro / $59 Agency White-Label)](https://rodmankkk.gumroad.com/l/hzropv)** for the full turnkey **EAA-Shield Pro / Agency Kit**.
 
 Package everything cleanly with `python src/build_release.py` to generate `dist/eaa-shield-pro-kit-v1.0.0.zip` and sample deliverables:
 
