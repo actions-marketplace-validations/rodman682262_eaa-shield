@@ -2,6 +2,6 @@
 window.EAA_SHIELD_CONFIG = {
   "proCheckoutUrl": "#pending-setup",
   "agencyCheckoutUrl": "#pending-setup",
-  "publicLandingUrl": "",
-  "repoUrl": "https://github.com/"
+  "publicLandingUrl": "https://rodman682262.github.io/eaa-shield/",
+  "repoUrl": "https://github.com/rodman682262/eaa-shield"
 };

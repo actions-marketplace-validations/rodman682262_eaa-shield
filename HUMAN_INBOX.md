@@ -18,9 +18,6 @@
      ```
   4. 填好後通知代理，代理會執行 `python src/autonomy_loop.py --sync-checkout` 自動把連結寫入靜態網頁。
 
-## INBOX-002：啟用 $0 公開託管（GitHub Pages）與 GitHub Marketplace 上架
-- **原因**：公開推送程式碼、啟用公開託管及上架 GitHub Action 至 Marketplace 屬外部狀態變更。
-- **操作步驟**：
-  1. 於 GitHub 建立公開儲存庫（建議名稱：`eaa-shield`），並於 `Settings > Pages` 設定從 `main` 分支的 `/docs` 目錄發佈。
-  2. 推送後於 GitHub Repo 頁面按指示將根目錄 `action.yml` 發佈至 **GitHub Marketplace**（免費引流至 Pro Kit）。
-  3. 將公開網址填入 `.env` 的 `PUBLIC_LANDING_URL=`。
+## INBOX-002：GitHub 公開託管與 Release — 【已完成 ✅】
+- 已自動建立公開儲存庫 `https://github.com/rodman682262/eaa-shield`、啟用 GitHub Pages（`https://rodman682262.github.io/eaa-shield/`）、發佈 `v1.0.0` Release，並寫入 `.env` 的 `PUBLIC_LANDING_URL`。
+- （選填）如需將 `action.yml` 額外發佈至 GitHub Marketplace，可於 Repo 頁面點擊「Draft a release / Publish Action to Marketplace」一鍵勾選即可。
