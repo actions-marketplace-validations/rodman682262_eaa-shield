@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordic Digital Studio — EAA / EN 301 549 Accessibility Audit (Demo EU Checkout Store)</title>
+  <style>
+    :root {
+      --brand: #0f172a;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: #f1f5f9;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 1020px;
+      margin: 28px auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .topbar {
+      background: var(--brand);
+      color: #ffffff;
+      padding: 28px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .topbar h1 {
+      margin: 6px 0 4px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .print-btn {
+      background: #ffffff;
+      color: var(--brand);
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      background: #ffffff;
+      color: var(--brand);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 16px; }
+    .content { padding: 32px 36px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .metric-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .metric-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .tier-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #991b1b;
+      background: #fee2e2;
+    }
+    h2 {
+      font-size: 1.18rem;
+      margin: 28px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .risk-box {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .status-pass { background: #d1fae5; color: #065f46; }
+    .status-fail { background: #fee2e2; color: #991b1b; }
+    .finding-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .finding-index {
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .sev-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .finding-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .finding-desc {
+      margin: 10px 0 12px;
+      font-size: 0.92rem;
+    }
+    .code-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .code-box {
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .code-before { background: #fef2f2; border-color: #fecaca; }
+    .code-after { background: #f0fdf4; border-color: #bbf7d0; }
+    .code-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    pre {
+      margin: 0;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .disclaimer {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .empty-pass {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .page {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .print-btn { display: none !important; }
+      .topbar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .pill, .sev-badge, .tier-badge, .code-before, .code-after {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      h2 { page-break-after: avoid; }
+    }
+    @media (max-width: 780px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .code-compare { grid-template-columns: 1fr; }
+      .topbar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#report-main">Skip to audit report</a>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Nordic Digital Studio — Executive Compliance Report</div>
+        <h1>EU Accessibility Act (2019/882) &amp; EN 301 549 Pre-Audit</h1>
+        <div>Client: <strong>Demo EU Checkout Store</strong> &middot; Target: <code>https://demo-shop.example.eu/checkout</code> &middot; Scanned: 2026-12-16T03:01:44+00:00</div>
+      </div>
+      <button type="button" class="print-btn" onclick="window.print()">Export PDF</button>
+    </header>
+    <main id="report-main" class="content">
+      <section class="summary-grid" aria-label="Executive Summary">
+        <div class="metric-card">
+          <div class="metric-label">EAA Readiness Score</div>
+          <div class="metric-value">0/100</div>
+          <span class="tier-badge">High EAA Enforcement Risk</span>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Critical Issues</div>
+          <div class="metric-value">9</div>
+          <div class="metric-label">Weight: -12 pts each</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Serious Issues</div>
+          <div class="metric-value">11</div>
+          <div class="metric-label">Weight: -7 pts each</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Moderate Issues</div>
+          <div class="metric-value">7</div>
+          <div class="metric-label">Rules Failed: 18/18</div>
+        </div>
+      </section>
+
+      <section class="risk-box">
+        <strong>EU Directive (EU) 2019/882 Enforcement Context:</strong>
+        Since <strong>28 June 2025</strong>, commercial e-commerce, banking, SaaS, and digital consumer services
+        operating in the EU must conform to <strong>EN 301 549 / WCAG 2.2 Level AA</strong> and publish an
+        <strong>Annex V Accessibility Statement</strong>. Non-compliance exposes businesses to Member State market
+        surveillance orders, administrative fines, mandatory remediation deadlines, and public-procurement disqualification.
+      </section>
+
+      <h2>EN 301 549 Automated Clause Coverage (18 Checks)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>EN 301 549 Clause</th>
+            <th>WCAG Mapping</th>
+            <th>Requirement</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>EAA-01</code></td><td>EN 301 549 9.3.1.1</td><td>WCAG 3.1.1 (A)</td><td>Document language missing or empty (&lt;html lang&gt;)</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-02</code></td><td>EN 301 549 9.2.4.2</td><td>WCAG 2.4.2 (A)</td><td>Document &lt;title&gt; missing or empty</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-03</code></td><td>EN 301 549 9.1.4.4</td><td>WCAG 1.4.4 (AA)</td><td>Viewport zoom disabled (user-scalable=no or maximum-scale &lt; 2)</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-04</code></td><td>EN 301 549 9.1.1.1</td><td>WCAG 1.1.1 (A)</td><td>Image &lt;img&gt; missing alt attribute</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-05</code></td><td>EN 301 549 9.1.1.1</td><td>WCAG 1.1.1 (A)</td><td>Image alt text uses suspicious raw filename</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-06</code></td><td>EN 301 549 9.1.3.1 / 9.3.3.2</td><td>WCAG 1.3.1 / 3.3.2 (A)</td><td>Form control missing accessible label</td><td><span class='pill status-fail'>FAIL (5)</span></td></tr><tr><td><code>EAA-07</code></td><td>EN 301 549 9.1.3.5</td><td>WCAG 1.3.5 (AA)</td><td>Checkout/identity input missing autocomplete attribute</td><td><span class='pill status-fail'>FAIL (4)</span></td></tr><tr><td><code>EAA-08</code></td><td>EN 301 549 9.4.1.2</td><td>WCAG 4.1.2 (A)</td><td>Button missing accessible name</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-09</code></td><td>EN 301 549 9.2.4.4</td><td>WCAG 2.4.4 (A)</td><td>Link missing accessible or descriptive text</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-10</code></td><td>EN 301 549 9.1.3.1 / 9.2.4.6</td><td>WCAG 1.3.1 / 2.4.6 (A/AA)</td><td>Missing &lt;h1&gt; or skipped heading hierarchy</td><td><span class='pill status-fail'>FAIL (2)</span></td></tr><tr><td><code>EAA-11</code></td><td>EN 301 549 9.2.4.1</td><td>WCAG 2.4.1 (A)</td><td>Missing &lt;main&gt; landmark or role=&quot;main&quot;</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-12</code></td><td>EN 301 549 9.2.4.1</td><td>WCAG 2.4.1 (A)</td><td>Missing skip-navigation link near top of body</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-13</code></td><td>EN 301 549 9.4.1.2</td><td>WCAG 4.1.2 (A)</td><td>&lt;iframe&gt; missing non-empty title attribute</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-14</code></td><td>EN 301 549 9.1.3.1</td><td>WCAG 1.3.1 (A)</td><td>Data &lt;table&gt; missing &lt;th&gt; header cells</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-15</code></td><td>EN 301 549 9.1.4.2</td><td>WCAG 1.4.2 (A)</td><td>Media element uses unmuted autoplay</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-16</code></td><td>EN 301 549 9.1.2.2</td><td>WCAG 1.2.2 (A)</td><td>&lt;video&gt; missing &lt;track kind=&quot;captions&quot;&gt;</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-17</code></td><td>EN 301 549 9.2.4.3</td><td>WCAG 2.4.3 (A)</td><td>Positive tabindex &gt; 0 disrupts keyboard focus order</td><td><span class='pill status-fail'>FAIL (1)</span></td></tr><tr><td><code>EAA-18</code></td><td>EN 301 549 9.2.4.7</td><td>WCAG 2.4.7 (AA)</td><td>CSS removes focus outline without :focus-visible replacement</td><td><span class='pill status-fail'>FAIL (2)</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Prioritized Findings &amp; Code Remediation (27)</h2>
+      <article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#1</span> <strong>EAA-01: Missing or empty &lt;html lang&gt; attribute</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.3.1.1</span><span><strong>Standard:</strong> WCAG 3.1.1 (A)</span><span><strong>Line:</strong> 2</span></div><p class='finding-desc'>Screen readers require a valid BCP-47 language tag on &lt;html&gt; to load the correct pronunciation rules.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;html&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;html lang=&quot;en&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#2</span> <strong>EAA-02: Missing or empty &lt;title&gt; element</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.2</span><span><strong>Standard:</strong> WCAG 2.4.2 (A)</span><span><strong>Line:</strong> 6</span></div><p class='finding-desc'>Pages must declare a descriptive &lt;title&gt; so assistive technologies announce page purpose immediately.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;head&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;title&gt;Checkout | Brand Store&lt;/title&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#3</span> <strong>EAA-03: Viewport disables pinch-to-zoom</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.4.4</span><span><strong>Standard:</strong> WCAG 1.4.4 (AA)</span><span><strong>Line:</strong> 5</span></div><p class='finding-desc'>Restricting user-scalable=no or maximum-scale &lt; 2 blocks low-vision users from zooming text to 200%.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#4</span> <strong>EAA-04: Image missing alt attribute</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.1.1</span><span><strong>Standard:</strong> WCAG 1.1.1 (A)</span><span><strong>Line:</strong> 28</span></div><p class='finding-desc'>Every &lt;img&gt; must provide an alt attribute (descriptive text, or alt=&quot;&quot; for purely decorative images).</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;img src=&quot;banner.jpg&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;img src=&quot;banner.jpg&quot; alt=&quot;Descriptive explanation of the image&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#5</span> <strong>EAA-05: Image alt attribute contains raw filename</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.1.1</span><span><strong>Standard:</strong> WCAG 1.1.1 (A)</span><span><strong>Line:</strong> 29</span></div><p class='finding-desc'>Alt text &quot;IMG_4092.jpg&quot; appears to be an unedited camera or asset filename rather than meaningful alternative text.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;img src=&quot;product-hero.webp&quot; alt=&quot;IMG_4092.jpg&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;img src=&quot;product-hero.webp&quot; alt=&quot;Product preview showing key features&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#6</span> <strong>EAA-06: Form &lt;input&gt; missing programmatic label</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.3.3.2</span><span><strong>Standard:</strong> WCAG 1.3.1 / 3.3.2 (A)</span><span><strong>Line:</strong> 32</span></div><p class='finding-desc'>Form controls require a visible &lt;label for=&quot;...&quot;&gt;, wrapping &lt;label&gt;, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;text&quot; id=&quot;full-name&quot; name=&quot;full_name&quot; placeholder=&quot;Full Name&quot; tabindex=&quot;3&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;label for=&quot;full-name&quot;&gt;Field Label&lt;/label&gt;
+&lt;input id=&quot;full-name&quot; name=&quot;full_name&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#7</span> <strong>EAA-07: Checkout/identity input missing autocomplete</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.5</span><span><strong>Standard:</strong> WCAG 1.3.5 (AA)</span><span><strong>Line:</strong> 32</span></div><p class='finding-desc'>Inputs collecting personal identity or checkout details must declare an HTML autocomplete token.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;text&quot; id=&quot;full-name&quot; name=&quot;full_name&quot; placeholder=&quot;Full Name&quot; tabindex=&quot;3&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;input type=&quot;text&quot; name=&quot;full_name&quot; autocomplete=&quot;name&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#8</span> <strong>EAA-06: Form &lt;input&gt; missing programmatic label</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.3.3.2</span><span><strong>Standard:</strong> WCAG 1.3.1 / 3.3.2 (A)</span><span><strong>Line:</strong> 33</span></div><p class='finding-desc'>Form controls require a visible &lt;label for=&quot;...&quot;&gt;, wrapping &lt;label&gt;, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;email&quot; id=&quot;customer-email&quot; name=&quot;email&quot; placeholder=&quot;Email Address&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;label for=&quot;customer-email&quot;&gt;Field Label&lt;/label&gt;
+&lt;input id=&quot;customer-email&quot; name=&quot;email&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#9</span> <strong>EAA-07: Checkout/identity input missing autocomplete</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.5</span><span><strong>Standard:</strong> WCAG 1.3.5 (AA)</span><span><strong>Line:</strong> 33</span></div><p class='finding-desc'>Inputs collecting personal identity or checkout details must declare an HTML autocomplete token.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;email&quot; id=&quot;customer-email&quot; name=&quot;email&quot; placeholder=&quot;Email Address&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;input type=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#10</span> <strong>EAA-06: Form &lt;input&gt; missing programmatic label</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.3.3.2</span><span><strong>Standard:</strong> WCAG 1.3.1 / 3.3.2 (A)</span><span><strong>Line:</strong> 34</span></div><p class='finding-desc'>Form controls require a visible &lt;label for=&quot;...&quot;&gt;, wrapping &lt;label&gt;, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;tel&quot; id=&quot;customer-phone&quot; name=&quot;phone&quot; placeholder=&quot;Phone Number&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;label for=&quot;customer-phone&quot;&gt;Field Label&lt;/label&gt;
+&lt;input id=&quot;customer-phone&quot; name=&quot;phone&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#11</span> <strong>EAA-07: Checkout/identity input missing autocomplete</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.5</span><span><strong>Standard:</strong> WCAG 1.3.5 (AA)</span><span><strong>Line:</strong> 34</span></div><p class='finding-desc'>Inputs collecting personal identity or checkout details must declare an HTML autocomplete token.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;tel&quot; id=&quot;customer-phone&quot; name=&quot;phone&quot; placeholder=&quot;Phone Number&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;input type=&quot;tel&quot; name=&quot;phone&quot; autocomplete=&quot;tel&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#12</span> <strong>EAA-06: Form &lt;input&gt; missing programmatic label</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.3.3.2</span><span><strong>Standard:</strong> WCAG 1.3.1 / 3.3.2 (A)</span><span><strong>Line:</strong> 35</span></div><p class='finding-desc'>Form controls require a visible &lt;label for=&quot;...&quot;&gt;, wrapping &lt;label&gt;, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;text&quot; id=&quot;postal-code&quot; name=&quot;postal_code&quot; placeholder=&quot;Postal Code&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;label for=&quot;postal-code&quot;&gt;Field Label&lt;/label&gt;
+&lt;input id=&quot;postal-code&quot; name=&quot;postal_code&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#13</span> <strong>EAA-07: Checkout/identity input missing autocomplete</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.5</span><span><strong>Standard:</strong> WCAG 1.3.5 (AA)</span><span><strong>Line:</strong> 35</span></div><p class='finding-desc'>Inputs collecting personal identity or checkout details must declare an HTML autocomplete token.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;text&quot; id=&quot;postal-code&quot; name=&quot;postal_code&quot; placeholder=&quot;Postal Code&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;input type=&quot;text&quot; name=&quot;postal_code&quot; autocomplete=&quot;postal-code&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#14</span> <strong>EAA-06: Form &lt;select&gt; missing programmatic label</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.3.3.2</span><span><strong>Standard:</strong> WCAG 1.3.1 / 3.3.2 (A)</span><span><strong>Line:</strong> 36</span></div><p class='finding-desc'>Form controls require a visible &lt;label for=&quot;...&quot;&gt;, wrapping &lt;label&gt;, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;select name=&quot;country&quot; id=&quot;country-select&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;label for=&quot;country-select&quot;&gt;Field Label&lt;/label&gt;
+&lt;select id=&quot;country-select&quot; name=&quot;country&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#15</span> <strong>EAA-08: Empty &lt;button&gt; without accessible name</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.4.1.2</span><span><strong>Standard:</strong> WCAG 4.1.2 (A)</span><span><strong>Line:</strong> 40</span></div><p class='finding-desc'>Icon-only or empty buttons must provide inner text, aria-label, or aria-labelledby.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;button type=&quot;submit&quot; style=&quot;outline: 0;&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;button type=&quot;button&quot; aria-label=&quot;Close dialog&quot;&gt;×&lt;/button&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#16</span> <strong>EAA-09: Non-descriptive link text &quot;read more&quot;</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.4</span><span><strong>Standard:</strong> WCAG 2.4.4 (A)</span><span><strong>Line:</strong> 20</span></div><p class='finding-desc'>Generic phrases like &#x27;click here&#x27; or &#x27;read more&#x27; do not convey link destination out of context.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;a href=&quot;/terms&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;a href=&quot;/terms&quot;&gt;Read the EU Accessibility Act guide&lt;/a&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#17</span> <strong>EAA-10: Page missing primary &lt;h1&gt; heading</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.2.4.6</span><span><strong>Standard:</strong> WCAG 1.3.1 / 2.4.6 (A/AA)</span><span><strong>Line:</strong> 25</span></div><p class='finding-desc'>Pages should expose a single primary &lt;h1&gt; landmark heading to establish document hierarchy.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;body&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;h1&gt;Main Page Title&lt;/h1&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#18</span> <strong>EAA-10: Skipped heading level (h2 -&gt; h4)</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1 / 9.2.4.6</span><span><strong>Standard:</strong> WCAG 1.3.1 / 2.4.6 (A/AA)</span><span><strong>Line:</strong> 26</span></div><p class='finding-desc'>Heading levels must descend sequentially without skipping intermediate ranks.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;h4&gt;Shipping &amp; Payment Details&lt;/h4&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;h3&gt;Shipping &amp; Payment Details&lt;/h3&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#19</span> <strong>EAA-11: Missing &lt;main&gt; landmark (or role=&quot;main&quot;)</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.1</span><span><strong>Standard:</strong> WCAG 2.4.1 (A)</span><span><strong>Line:</strong> 1</span></div><p class='finding-desc'>Screen-reader and keyboard users rely on a &lt;main&gt; landmark to jump directly to primary content.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;body&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;main id=&quot;main-content&quot;&gt;
+  &lt;!-- Primary page content --&gt;
+&lt;/main&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#20</span> <strong>EAA-12: Missing skip-navigation link near top of page</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.1</span><span><strong>Standard:</strong> WCAG 2.4.1 (A)</span><span><strong>Line:</strong> 1</span></div><p class='finding-desc'>Provide an in-page &lt;a href=&quot;#main-content&quot;&gt; skip link among the first links so keyboard users bypass repetitive headers.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;body&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;a class=&quot;skip-link&quot; href=&quot;#main-content&quot;&gt;Skip to main content&lt;/a&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#21</span> <strong>EAA-13: &lt;iframe&gt; missing non-empty title</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.4.1.2</span><span><strong>Standard:</strong> WCAG 4.1.2 (A)</span><span><strong>Line:</strong> 54</span></div><p class='finding-desc'>Embedded frames require a descriptive title attribute so assistive tech can identify frame purpose.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;iframe src=&quot;https://payments.example.com/card-element&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;iframe src=&quot;https://payments.example.com/card-element&quot; title=&quot;Embedded payment checkout widget&quot;&gt;&lt;/iframe&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#22</span> <strong>EAA-14: Data &lt;table&gt; missing &lt;th&gt; header cells</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.3.1</span><span><strong>Standard:</strong> WCAG 1.3.1 (A)</span><span><strong>Line:</strong> 43</span></div><p class='finding-desc'>Data tables must mark column/row headers with &lt;th&gt; so screen readers associate data cells with headers.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;table&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Item&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+&lt;/table&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#23</span> <strong>EAA-15: &lt;video&gt; uses autoplay without muted</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.4.2</span><span><strong>Standard:</strong> WCAG 1.4.2 (A)</span><span><strong>Line:</strong> 56</span></div><p class='finding-desc'>Autoplaying video with sound interferes with screen-reader speech output.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;video autoplay src=&quot;product-walkthrough.mp4&quot; width=&quot;480&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;video controls preload=&quot;metadata&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;captions.vtt&quot; srclang=&quot;en&quot; label=&quot;English&quot;&gt;
+&lt;/video&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#24</span> <strong>EAA-16: &lt;video&gt; missing &lt;track kind=&quot;captions&quot;&gt;</strong></div><span class='sev-badge' style='color:#991b1b;background:#fee2e2;'>CRITICAL</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.1.2.2</span><span><strong>Standard:</strong> WCAG 1.2.2 (A)</span><span><strong>Line:</strong> 56</span></div><p class='finding-desc'>Pre-recorded synchronized video requires captions (&lt;track kind=&quot;captions&quot;&gt;) for deaf and hard-of-hearing users.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;video autoplay src=&quot;product-walkthrough.mp4&quot; width=&quot;480&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;video controls&gt;
+  &lt;source src=&quot;demo.mp4&quot; type=&quot;video/mp4&quot;&gt;
+  &lt;track kind=&quot;captions&quot; src=&quot;captions.vtt&quot; srclang=&quot;en&quot; label=&quot;English&quot;&gt;
+&lt;/video&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#25</span> <strong>EAA-17: Positive tabindex=&quot;3&quot; disrupts focus order</strong></div><span class='sev-badge' style='color:#854d0e;background:#fef9c3;'>MODERATE</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.3</span><span><strong>Standard:</strong> WCAG 2.4.3 (A)</span><span><strong>Line:</strong> 32</span></div><p class='finding-desc'>Avoid positive tabindex values (&gt; 0); use natural DOM order with tabindex=&quot;0&quot; or &quot;-1&quot;.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;input type=&quot;text&quot; id=&quot;full-name&quot; name=&quot;full_name&quot; placeholder=&quot;Full Name&quot; tabindex=&quot;3&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>&lt;input tabindex=&quot;0&quot;&gt;</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#26</span> <strong>EAA-18: Inline style removes focus outline</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.7</span><span><strong>Standard:</strong> WCAG 2.4.7 (AA)</span><span><strong>Line:</strong> 40</span></div><p class='finding-desc'>Removing focus outlines via inline style hides keyboard focus indicators.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;button type=&quot;submit&quot; style=&quot;outline: 0;&quot;&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>/* Remove inline outline:none and style :focus-visible in CSS */
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }</code></pre></div></div></article><article class='finding-card'><div class='finding-header'><div><span class='finding-index'>#27</span> <strong>EAA-18: &lt;style&gt; removes focus outline without :focus-visible</strong></div><span class='sev-badge' style='color:#9a3412;background:#ffedd5;'>SERIOUS</span></div><div class='finding-meta'><span><strong>Clause:</strong> EN 301 549 9.2.4.7</span><span><strong>Standard:</strong> WCAG 2.4.7 (AA)</span><span><strong>Line:</strong> 7</span></div><p class='finding-desc'>Stylesheets setting outline: none/0 must provide a visible :focus-visible indicator.</p><div class='code-compare'><div class='code-box code-before'><div class='code-label'>Before (Detected Markup)</div><pre><code>&lt;style&gt;...&lt;/style&gt;</code></pre></div><div class='code-box code-after'><div class='code-label'>After (Recommended Remediation)</div><pre><code>button:focus-visible, a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}</code></pre></div></div></article>
+
+      <aside class="disclaimer">
+        <strong>Audit Scope &amp; Legal Disclaimer:</strong> Prepared by <strong>Nordic Digital Studio</strong> using
+        EAA-Shield automated baseline rules. Automated scanning detects deterministic DOM and structural defects
+        (approximately 30–40% of total WCAG 2.2 AA criteria) and does <em>not</em> replace manual keyboard-only
+        navigation, screen-reader testing (NVDA/VoiceOver/JAWS), or visual contrast/cognitive review required
+        for formal EN 301 549 certification.
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

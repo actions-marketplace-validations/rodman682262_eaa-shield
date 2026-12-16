@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EAA-Shield — EU Accessibility Act (EN 301 549) Scanner &amp; Agency Pro Kit</title>
+  <meta name="description" content="Turn raw HTML into an EU Accessibility Act (Directive 2019/882 / EN 301 549) Audit Report and Annex V Legal Statement in 30 seconds. 100% client-side, zero trackers.">
+  <style>
+    :root {
+      --navy-950: #020617;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-400: #38bdf8;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-50: #ecfdf5;
+      --amber-800: #92400e;
+      --amber-700: #b45309;
+      --amber-200: #fde68a;
+      --amber-50: #fffbeb;
+      --crimson-800: #991b1b;
+      --crimson-700: #b91c1c;
+      --crimson-600: #dc2626;
+      --crimson-200: #fecaca;
+      --crimson-50: #fef2f2;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(2, 6, 23, 0.16);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--navy-800);
+      background-color: var(--slate-50);
+    }
+
+    /* Keyboard Focus Visibility */
+    :focus-visible {
+      outline: 3px solid var(--blue-600);
+      outline-offset: 2px;
+    }
+
+    .dark-surface :focus-visible {
+      outline-color: var(--blue-400);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      z-index: 1000;
+      padding: 10px 18px;
+      background: var(--emerald-600);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Nav */
+    .site-header {
+      background-color: var(--navy-900);
+      color: var(--white);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: var(--slate-200);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 56px 0 64px;
+      border-bottom: 4px solid var(--emerald-500);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      font-weight: 800;
+      max-width: 920px;
+      color: var(--white);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 780px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--emerald-600);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--emerald-700);
+    }
+
+    .btn-secondary {
+      background-color: var(--navy-800);
+      color: var(--white);
+      border-color: var(--slate-500);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--navy-700);
+    }
+
+    .btn-outline {
+      background-color: var(--white);
+      color: var(--navy-900);
+      border-color: var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--slate-100);
+      border-color: var(--navy-700);
+    }
+
+    .btn-blue {
+      background-color: var(--blue-600);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-700);
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+    }
+
+    .section-alt {
+      background-color: var(--white);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--slate-600);
+      max-width: 760px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+
+    /* Scanner Layout */
+    .scanner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .field-help {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    textarea.code-input {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--navy-900);
+      background: var(--slate-50);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-md);
+      resize: vertical;
+    }
+
+    .scanner-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Results Dashboard */
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--navy-900);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--emerald-600);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .badge-pass {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+      border-color: #a7f3d0;
+    }
+
+    .badge-moderate {
+      background: var(--amber-50);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+    }
+
+    .badge-serious {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .badge-critical {
+      background: var(--crimson-50);
+      color: var(--crimson-800);
+      border-color: var(--crimson-200);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+      background: var(--white);
+    }
+
+    thead th {
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 700;
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px;
+      border-top: 1px solid var(--slate-200);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: var(--slate-50);
+    }
+
+    .remediation-code {
+      display: block;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: var(--navy-900);
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* White-Label & Annex V Preview */
+    .brand-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--navy-900);
+      background: var(--white);
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .preview-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-card-top {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-card-top h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--white);
+    }
+
+    .preview-body {
+      padding: 20px 22px 16px;
+      font-size: 0.92rem;
+    }
+
+    .locked-panel {
+      margin-top: auto;
+      position: relative;
+      padding: 20px 22px 22px;
+      background: linear-gradient(180deg, rgba(248, 250, 252, 0.92) 0%, #eef2ff 100%);
+      border-top: 1px dashed var(--slate-300);
+    }
+
+    .locked-blur-lines {
+      user-select: none;
+      filter: blur(2.5px);
+      opacity: 0.55;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      color: var(--navy-800);
+    }
+
+    .lock-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--navy-700);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lock-banner strong {
+      color: var(--navy-900);
+      font-size: 0.95rem;
+    }
+
+    .lock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--emerald-600);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .tier-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--slate-100);
+      color: var(--navy-800);
+      margin-bottom: 12px;
+    }
+
+    .pricing-card.featured .tier-tag {
+      background: var(--emerald-50);
+      color: var(--emerald-800);
+    }
+
+    .pricing-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      color: var(--navy-900);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .price-amount {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .price-note {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      flex: 1;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      color: var(--navy-800);
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 800;
+      color: var(--emerald-700);
+    }
+
+    /* CLI Quickstart */
+    .terminal-box {
+      background: var(--navy-950);
+      color: #f8fafc;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      overflow-x: auto;
+      border: 1px solid var(--navy-700);
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #94a3b8;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .disclaimer-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-200);
+      border-left: 5px solid var(--amber-700);
+      border-radius: var(--radius-md);
+      color: var(--navy-900);
+      font-size: 0.93rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-dialog {
+      background: var(--white);
+      color: var(--navy-900);
+      max-width: 560px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 28px;
+      border: 1px solid var(--slate-300);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .modal-close {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      color: var(--navy-900);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--slate-200);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-900);
+      color: #cbd5e1;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-footer a {
+      color: #bae6fd;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header dark-surface">
+    <div class="container">
+      <nav class="nav-bar" aria-label="Primary navigation">
+        <a class="brand" href="#main-content">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 2 L28 7 V15 C28 22.5 22.8 27.8 16 30 C9.2 27.8 4 22.5 4 15 V7 Z" fill="#10b981"/>
+            <path d="M11.5 16.2 L14.8 19.5 L21.2 12.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>EAA-SHIELD</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#scanner-section">Live Scanner</a></li>
+          <li><a href="#whitelabel-preview">White-Label &amp; Annex V</a></li>
+          <li><a href="#pricing-section">Pro &amp; Agency Kits</a></li>
+          <li><a href="#cli-quickstart">CLI Quickstart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero dark-surface" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span>Directive (EU) 2019/882</span>
+          <span aria-hidden="true">•</span>
+          <span>EN 301 549 v3.2.1</span>
+          <span aria-hidden="true">•</span>
+          <span>WCAG 2.2 AA</span>
+        </div>
+        <h1 id="hero-heading">Turn Raw HTML into an EU Accessibility Act (EAA / EN 301 549) Audit Report &amp; Annex V Legal Statement in 30 Seconds.</h1>
+        <p class="hero-lead">
+          Open-source scanners dump raw JSON. EAA-Shield turns deterministic EN 301 549 DOM audits into board-ready Print-PDF client deliverables, Directive 2019/882 Annex V statements, GitHub CI gates, and n8n drift alerts—100% offline with zero external trackers.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scanner-section">Run Free Live Scanner</a>
+          <a class="btn btn-secondary" href="#pricing-section">Compare Pro ($29) &amp; Agency ($59)</a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ 14 Deterministic EN 301 549 Checks</span>
+          <span>✓ 100% Client-Side Privacy (Zero Uploads)</span>
+          <span>✓ Zero-Dependency Python 3.12 CLI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Browser EAA Scanner -->
+    <section id="scanner-section" class="section" aria-labelledby="scanner-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="scanner-heading">Live Browser EAA / EN 301 549 Scanner</h2>
+          <p>Paste any HTML document or checkout snippet below. Scanning runs locally in your browser using <code>DOMParser</code>—nothing leaves your machine.</p>
+        </div>
+
+        <div class="scanner-grid">
+          <div class="card">
+            <label class="field-label" for="html-input">Raw HTML Document to Audit</label>
+            <p class="field-help">Test the preloaded defective Shopify/SaaS checkout snippet, paste your own storefront HTML, or load the compliant reference template.</p>
+            <textarea id="html-input" class="code-input" spellcheck="false" aria-describedby="scanner-status-live"></textarea>
+
+            <div class="scanner-toolbar">
+              <button type="button" id="btn-scan" class="btn btn-primary">Scan HTML Now</button>
+              <button type="button" id="btn-load-defective" class="btn btn-outline">Load Defective Shopify/SaaS Checkout Demo</button>
+              <button type="button" id="btn-load-compliant" class="btn btn-outline">Load Compliant Demo</button>
+            </div>
+          </div>
+
+          <!-- Scan Results -->
+          <div class="card" aria-labelledby="results-heading">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+              <h3 id="results-heading" style="margin:0; font-size:1.25rem; color:var(--navy-900);">Audit Score &amp; EN 301 549 Diagnostics</h3>
+              <span id="conformance-badge" class="badge badge-critical">Non-Conformant</span>
+            </div>
+
+            <div id="scanner-status-live" class="sr-only" aria-live="polite"></div>
+
+            <div class="score-summary-grid">
+              <div class="metric-card">
+                <div class="metric-label">EAA Readiness Score</div>
+                <div class="metric-value" id="score-value">0 / 100</div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="score-bar"></div>
+                </div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Critical Blockers</div>
+                <div class="metric-value" id="count-critical" style="color:var(--crimson-700);">0</div>
+                <div style="font-size:0.84rem; color:var(--slate-600); margin-top:4px;">Blocks assistive tech &amp; checkout</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Serious Issues</div>
+                <div class="metric-value" id="count-serious" style="color:#9a3412;">0</div>
+                <div style="font-size:0.84rem; color:var(--slate-600); margin-top:4px;">Landmarks, headings, focus, tables</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-label">Moderate Issues</div>
+                <div class="metric-value" id="count-moderate" style="color:var(--amber-800);">0</div>
+                <div style="font-size:0.84rem; color:var(--slate-600); margin-top:4px;">Autocomplete, vague links, tabindex</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">EN 301 549 Clause</th>
+                    <th scope="col">Severity</th>
+                    <th scope="col">Finding &amp; Affected Element</th>
+                    <th scope="col">Remediation Tip</th>
+                  </tr>
+                </thead>
+                <tbody id="violations-tbody">
+                  <tr>
+                    <td colspan="4">Run a scan to inspect deterministic EN 301 549 findings.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Locked Pro & White-Label Preview -->
+    <section id="whitelabel-preview" class="section section-alt" aria-labelledby="preview-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="preview-heading">Live White-Label Report &amp; Annex V Legal Preview</h2>
+          <p>Customize the Agency and Client fields below to preview how the Pro ($29) and Agency ($59) Kits transform your live scan results into client-facing deliverables.</p>
+        </div>
+
+        <div class="brand-inputs">
+          <div>
+            <label class="field-label" for="agency-name-input">Agency / Consultant Name</label>
+            <input id="agency-name-input" class="text-input" type="text" autocomplete="organization" value="Nordic Digital Compliance Studio">
+          </div>
+          <div>
+            <label class="field-label" for="client-name-input">Client Name or Storefront Domain</label>
+            <input id="client-name-input" class="text-input" type="text" autocomplete="organization" value="nordic-checkout-demo.eu">
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <!-- Card 1: White-Label Executive Report Preview -->
+          <article class="preview-card" aria-labelledby="wl-card-title">
+            <div class="preview-card-top">
+              <div>
+                <div style="font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em;">White-Label Executive Report</div>
+                <h3 id="wl-card-title"><span id="preview-agency-display">Nordic Digital Compliance Studio</span></h3>
+              </div>
+              <span id="preview-score-pill" class="badge badge-critical">Score: 0/100</span>
+            </div>
+            <div class="preview-body">
+              <p style="margin-top:0;">
+                <strong>Prepared for:</strong> <span id="preview-client-display">nordic-checkout-demo.eu</span><br>
+                <strong>Standard:</strong> Directive (EU) 2019/882 &amp; EN 301 549 v3.2.1<br>
+                <strong>Summary:</strong> <span id="preview-summary-text">0 deterministic violations detected.</span>
+              </p>
+              <div style="padding:12px 14px; background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-sm);">
+                <div style="font-size:0.78rem; font-weight:800; color:var(--slate-600); text-transform:uppercase; margin-bottom:6px;">Top Findings Preview</div>
+                <ul id="preview-top-findings" style="margin:0; padding-left:18px; color:var(--navy-900);">
+                  <li>Scan an HTML page to populate live findings.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="locked-panel">
+              <div class="locked-blur-lines" aria-hidden="true">
+                [PRINT-PDF EXECUTIVE MATRIX] 14/14 EN 301 549 Clauses • Effort Estimates • Dev Handoff Snippets • Client Sign-Off Block • Custom Agency Logo Header &amp; Footer...
+              </div>
+              <div class="lock-banner">
+                <strong>Locked in Free Browser Preview</strong>
+                <span style="font-size:0.88rem; color:var(--slate-600);">Unlock 1-click Print-PDF Executive Report export, unlimited client white-labeling, and full remediation playbooks.</span>
+                <div class="lock-actions">
+                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Unlock Pro ($29)</button>
+                  <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Agency White-Label ($59)</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Annex V Legal Accessibility Statement & Automation Preview -->
+          <article class="preview-card" aria-labelledby="annex-card-title">
+            <div class="preview-card-top">
+              <div>
+                <div style="font-size:0.75rem; font-weight:700; color:#94a3b8; text-transform:uppercase; letter-spacing:0.06em;">Directive (EU) 2019/882 — Annex V</div>
+                <h3 id="annex-card-title">EAA Legal Accessibility Statement</h3>
+              </div>
+              <span class="badge badge-moderate">Draft Preview</span>
+            </div>
+            <div class="preview-body">
+              <p style="margin-top:0;">
+                <strong>Service Provider:</strong> <span id="annex-client-display">nordic-checkout-demo.eu</span><br>
+                <strong>Conformance Status:</strong> <span id="annex-status-display">Non-Conformant (Action Required)</span><br>
+                <strong>Assessment Date:</strong> <span id="annex-date-display">2026-12-16</span>
+              </p>
+              <blockquote style="margin:0; padding:12px 14px; background:var(--slate-50); border-left:4px solid var(--navy-900); font-size:0.88rem; color:var(--navy-800);">
+                “<span id="annex-quote-client">nordic-checkout-demo.eu</span> is committed to ensuring digital accessibility in accordance with Directive (EU) 2019/882 (European Accessibility Act) and EN 301 549. Automated DOM verification recorded an EAA Readiness Score of <strong id="annex-quote-score">0/100</strong> with <strong id="annex-quote-issues">0</strong> open remediation items...”
+              </blockquote>
+            </div>
+            <div class="locked-panel">
+              <div class="locked-blur-lines" aria-hidden="true">
+                &lt;section id="annex-v-statement"&gt; Full Annex V .html / .md download • github/workflows/eaa-gate.yml (exit 1 on Critical) • n8n-eaa-drift-monitor.json (Slack/Email alerts)...
+              </div>
+              <div class="lock-banner">
+                <strong>Locked Pro Automation &amp; Legal Pack</strong>
+                <span style="font-size:0.88rem; color:var(--slate-600);">Download complete Annex V <code>.html</code> / <code>.md</code> statements, GitHub Actions CI Compliance Gate YAML, and n8n Drift Monitor JSON.</span>
+                <div class="lock-actions">
+                  <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Get Pro Kit ($29)</button>
+                  <button type="button" class="btn btn-outline js-checkout-trigger" data-tier="agency">Get Agency Kit ($59)</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section id="pricing-section" class="section" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="pricing-heading">Simple One-Time Pricing (No Subscriptions)</h2>
+          <p>Start with the free open-core scanner, or upgrade once to ship client-ready PDF audits, Annex V statements, and automated CI/CD compliance gates.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Free -->
+          <div class="pricing-card">
+            <span class="tier-tag">Open Core</span>
+            <h3>Free Open-Core Scanner</h3>
+            <div class="price-row">
+              <span class="price-amount">$0</span>
+              <span class="price-note">MIT / Open-Core</span>
+            </div>
+            <ul class="feature-list">
+              <li>Live browser EN 301 549 HTML scanner</li>
+              <li>Open-source Python 3.12 CLI scanner (JSON &amp; Markdown)</li>
+              <li>14 deterministic WCAG 2.2 AA / EAA checks</li>
+              <li>100% offline execution with zero dependencies</li>
+            </ul>
+            <a class="btn btn-outline" href="#scanner-section">Use Free Scanner Above</a>
+          </div>
+
+          <!-- Tier 2: Pro Kit -->
+          <div class="pricing-card featured">
+            <span class="tier-tag">Best for SaaS &amp; Freelancers</span>
+            <h3>Pro Kit</h3>
+            <div class="price-row">
+              <span class="price-amount">$29</span>
+              <span class="price-note">one-time payment</span>
+            </div>
+            <ul class="feature-list">
+              <li>Everything in Free Open-Core Scanner</li>
+              <li>Full offline CLI with Print-PDF Executive Report (<code>--format agency-html</code>)</li>
+              <li>Directive (EU) 2019/882 Annex V Legal Statement Generator (<code>.html</code> &amp; <code>.md</code>)</li>
+              <li>GitHub Actions Compliance Gate YAML (<code>eaa-gate.yml</code>)</li>
+              <li>n8n Accessibility Drift Monitor JSON workflow</li>
+            </ul>
+            <button type="button" class="btn btn-primary js-checkout-trigger" data-tier="pro">Buy Pro Kit — $29</button>
+          </div>
+
+          <!-- Tier 3: Agency Kit -->
+          <div class="pricing-card">
+            <span class="tier-tag">Unlimited Client License</span>
+            <h3>Agency Unlimited White-Label Kit</h3>
+            <div class="price-row">
+              <span class="price-amount">$59</span>
+              <span class="price-note">one-time payment</span>
+            </div>
+            <ul class="feature-list">
+              <li>Everything in the $29 Pro Kit</li>
+              <li>Unlimited client white-label branding license (custom Agency &amp; Client headers)</li>
+              <li>Agency EAA Audit SOP &amp; delivery workflow</li>
+              <li>High-converting client pitch &amp; compliance checklist</li>
+              <li>Commercial rights to sell €500–€2,000+ client audits</li>
+            </ul>
+            <button type="button" class="btn btn-blue js-checkout-trigger" data-tier="agency">Buy Agency Kit — $59</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLI Quickstart & Trust Disclaimer -->
+    <section id="cli-quickstart" class="section section-alt" aria-labelledby="cli-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="cli-heading">CLI Quickstart &amp; Compliance Scope</h2>
+          <p>Run automated EN 301 549 checks in CI/CD or generate white-label client reports locally with Python 3.12 standard library—no <code>pip install</code> required.</p>
+        </div>
+
+        <div class="terminal-box">
+          <div class="terminal-header">
+            <span>Python 3.12 Zero-Dependency CLI</span>
+            <button type="button" id="btn-copy-cli" class="btn btn-secondary" style="padding:6px 12px; font-size:0.8rem;">Copy Command</button>
+          </div>
+          <pre style="margin:0; white-space:pre-wrap; word-break:break-word;"><code id="cli-command-text">python -m src.eaa_shield.scanner checkout.html --format agency-html</code></pre>
+        </div>
+
+        <div class="disclaimer-box" role="note" aria-label="Compliance scope disclaimer">
+          <strong>Transparent Compliance Notice:</strong> Automated DOM scanning detects deterministic EN 301 549 / WCAG 2.2 AA structural violations (missing language tags, zoom lockouts, unlabeled inputs, missing alt text, empty icon buttons, vague links, heading skips, landmark omissions, and focus suppression). Automated checks accelerate triage and regression gating, and <strong>complement—never replace—manual keyboard navigation, screen-reader verification (NVDA, VoiceOver, JAWS), color-contrast sampling, and formal legal counsel</strong> under Directive (EU) 2019/882.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark-surface">
+    <div class="container footer-inner">
+      <div>
+        <strong>EAA-Shield</strong> — Zero-Dependency EU Accessibility Act (EN 301 549) Toolkit.
+      </div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="#scanner-section">Live Scanner</a>
+        <a href="#pricing-section">Pricing</a>
+        <a id="footer-repo-link" href="https://github.com/">Source Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Safe Checkout Fallback Modal -->
+  <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Checkout Link Being Finalized</h3>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal">Close</button>
+      </div>
+      <div id="modal-body-content" style="font-size:0.95rem; color:var(--navy-800);">
+        <p>Live Polar.sh / Gumroad checkout for <strong id="modal-tier-label">Pro Kit ($29)</strong> is currently set to <code>#pending-setup</code> while merchant verification completes.</p>
+        <p><strong>If you are the maintainer / operator:</strong></p>
+        <ol style="padding-left:20px; margin:0 0 14px;">
+          <li>Open <code>docs/checkout-config.js</code> in the repository.</li>
+          <li>Replace <code>proCheckoutUrl</code> and <code>agencyCheckoutUrl</code> with your live Polar.sh or Gumroad product URLs.</li>
+          <li>Run the local Python CLI to verify the bundle:
+            <code style="display:block; margin-top:6px; padding:8px 10px; background:var(--slate-100); border-radius:6px; font-family:var(--font-mono); font-size:0.82rem;">python -m src.eaa_shield.scanner checkout.html --format agency-html</code>
+          </li>
+        </ol>
+        <p style="margin-bottom:0; color:var(--slate-600); font-size:0.88rem;">No charge was attempted and no credentials are stored in this static page.</p>
+      </div>
+      <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" id="modal-ok-btn" class="btn btn-primary">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./checkout-config.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DEFECTIVE_DEMO_HTML = [
+        "<!DOCTYPE html>",
+        "<html>",
+        "<head>",
+        "  <meta charset=\"UTF-8\">",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
+        "  <style>",
+        "    *:focus { outline: none; }",
+        "  </style>",
+        "</head>",
+        "<body>",
+        "  <header class=\"top-nav\">",
+        "    <img src=\"/assets/brand_logo.png\" alt=\"brand_logo.png\">",
+        "    <button class=\"cart-icon-btn\"><svg viewBox=\"0 0 24 24\"></svg></button>",
+        "  </header>",
+        "  <div class=\"checkout-container\">",
+        "    <h1>Express Storefront Checkout</h1>",
+        "    <h3>Contact &amp; Payment Details</h3>",
+        "    <img src=\"/assets/product-hero.jpg\">",
+        "    <form action=\"/pay\" method=\"post\">",
+        "      <input type=\"email\" name=\"email\" placeholder=\"Email address\" tabindex=\"2\">",
+        "      <input type=\"tel\" name=\"phone\" placeholder=\"Phone number\">",
+        "      <input type=\"text\" name=\"cardnumber\" placeholder=\"Card number\">",
+        "      <button type=\"submit\">Complete Order</button>",
+        "    </form>",
+        "    <table>",
+        "      <tr><td>Subtotal</td><td>€79.00</td></tr>",
+        "      <tr><td>EU VAT (21%)</td><td>€16.59</td></tr>",
+        "    </table>",
+        "    <p>Need shipping info? <a href=\"/shipping\">click here</a>.</p>",
+        "    <iframe src=\"https://payments.example.test/3ds\"></iframe>",
+        "    <video src=\"/promo.mp4\" autoplay></video>",
+        "  </div>",
+        "</body>",
+        "</html>"
+      ].join("\n");
+
+      var COMPLIANT_DEMO_HTML = [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "<head>",
+        "  <meta charset=\"UTF-8\">",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+        "  <title>Accessible EU Checkout — Nordic Store</title>",
+        "  <style>",
+        "    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }",
+        "  </style>",
+        "</head>",
+        "<body>",
+        "  <a href=\"#main-checkout\" class=\"skip-link\">Skip to checkout form</a>",
+        "  <header>",
+        "    <img src=\"/assets/brand_logo.png\" alt=\"Nordic Store logo\">",
+        "    <nav aria-label=\"Store navigation\">",
+        "      <a href=\"/catalog\">Browse product catalog</a>",
+        "    </nav>",
+        "    <button type=\"button\" aria-label=\"Open shopping bag\">Bag (2)</button>",
+        "  </header>",
+        "  <main id=\"main-checkout\">",
+        "    <h1>Express Storefront Checkout</h1>",
+        "    <h2>Contact &amp; Shipping Details</h2>",
+        "    <img src=\"/assets/product-hero.jpg\" alt=\"Wool Merino Sweater in Slate Blue\">",
+        "    <form action=\"/pay\" method=\"post\">",
+        "      <label for=\"checkout-email\">Email address</label>",
+        "      <input id=\"checkout-email\" type=\"email\" name=\"email\" autocomplete=\"email\" required>",
+        "      <label for=\"checkout-phone\">Phone number</label>",
+        "      <input id=\"checkout-phone\" type=\"tel\" name=\"phone\" autocomplete=\"tel\">",
+        "      <label for=\"checkout-name\">Full name on card</label>",
+        "      <input id=\"checkout-name\" type=\"text\" name=\"ccname\" autocomplete=\"cc-name\" required>",
+        "      <button type=\"submit\">Complete Order (€95.59)</button>",
+        "    </form>",
+        "    <table>",
+        "      <caption>Order price breakdown</caption>",
+        "      <thead><tr><th scope=\"col\">Line Item</th><th scope=\"col\">Amount</th></tr></thead>",
+        "      <tbody>",
+        "        <tr><td>Subtotal</td><td>€79.00</td></tr>",
+        "        <tr><td>EU VAT (21%)</td><td>€16.59</td></tr>",
+        "      </tbody>",
+        "    </table>",
+        "    <p>Review our <a href=\"/shipping\">EU shipping &amp; return policy</a>.</p>",
+        "    <iframe src=\"https://payments.example.test/3ds\" title=\"3D Secure Card Verification\"></iframe>",
+        "  </main>",
+        "</body>",
+        "</html>"
+      ].join("\n");
+
+      var htmlInput = document.getElementById("html-input");
+      var btnScan = document.getElementById("btn-scan");
+      var btnDefective = document.getElementById("btn-load-defective");
+      var btnCompliant = document.getElementById("btn-load-compliant");
+      var scoreValueEl = document.getElementById("score-value");
+      var scoreBarEl = document.getElementById("score-bar");
+      var conformanceBadgeEl = document.getElementById("conformance-badge");
+      var countCriticalEl = document.getElementById("count-critical");
+      var countSeriousEl = document.getElementById("count-serious");
+      var countModerateEl = document.getElementById("count-moderate");
+      var violationsTbody = document.getElementById("violations-tbody");
+      var liveStatusEl = document.getElementById("scanner-status-live");
+
+      var agencyInput = document.getElementById("agency-name-input");
+      var clientInput = document.getElementById("client-name-input");
+      var lastScanResult = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function snippetOf(el) {
+        if (!el || !el.outerHTML) return "";
+        var raw = el.outerHTML.replace(/\s+/g, " ").trim();
+        return raw.length > 96 ? raw.slice(0, 93) + "..." : raw;
+      }
+
+      function hasAssociatedLabel(control, doc) {
+        if (control.hasAttribute("aria-label") && control.getAttribute("aria-label").trim() !== "") {
+          return true;
+        }
+        var labelledBy = control.getAttribute("aria-labelledby");
+        if (labelledBy && labelledBy.trim() !== "") {
+          var ids = labelledBy.trim().split(/\s+/);
+          for (var i = 0; i < ids.length; i++) {
+            if (doc.getElementById(ids[i])) return true;
+          }
+        }
+        if (control.closest && control.closest("label")) {
+          return true;
+        }
+        var id = control.getAttribute("id");
+        if (id) {
+          var labels = doc.querySelectorAll("label[for]");
+          for (var j = 0; j < labels.length; j++) {
+            if (labels[j].getAttribute("for") === id) return true;
+          }
+        }
+        return false;
+      }
+
+      function runEaaScan(rawHtml) {
+        var parser = new DOMParser();
+        var doc = parser.parseFromString(rawHtml || "", "text/html");
+        var findings = [];
+
+        function addFinding(clause, severity, penalty, title, detail, fixCode) {
+          findings.push({
+            clause: clause,
+            severity: severity,
+            penalty: penalty,
+            title: title,
+            detail: detail,
+            fixCode: fixCode
+          });
+        }
+
+        // 1. 9.3.1.1 HTML lang (check raw <html...> because DOMParser may keep or omit)
+        var htmlOpenMatch = (rawHtml || "").match(/<html\b([^>]*)>/i);
+        var htmlEl = doc.documentElement;
+        var langAttr = htmlEl ? (htmlEl.getAttribute("lang") || "").trim() : "";
+        if ((htmlOpenMatch && !/\blang\s*=\s*["'][^"']+["']/i.test(htmlOpenMatch[1])) || (!htmlOpenMatch && !langAttr) || langAttr === "") {
+          addFinding(
+            "9.3.1.1 (WCAG 3.1.1)",
+            "Critical",
+            12,
+            "Missing or empty <html> lang attribute",
+            "Screen readers cannot select the correct speech synthesizer pronunciation rules without a primary language tag.",
+            '<html lang="en">'
+          );
+        }
+
+        // 2. 9.2.4.2 Document title
+        var titleEl = doc.querySelector("title");
+        if (!titleEl || titleEl.textContent.trim() === "") {
+          addFinding(
+            "9.2.4.2 (WCAG 2.4.2)",
+            "Serious",
+            8,
+            "Missing or empty <title> element",
+            "Browser tabs and screen reader window announcements lack a descriptive page title.",
+            "<title>Checkout — Storefront Name</title>"
+          );
+        }
+
+        // 3. 9.1.4.4 Viewport zoom restriction
+        var viewportMetas = doc.querySelectorAll('meta[name="viewport" i]');
+        viewportMetas.forEach(function (meta) {
+          var content = (meta.getAttribute("content") || "").toLowerCase();
+          var maxScaleMatch = content.match(/maximum-scale\s*=\s*([0-9.]+)/);
+          var maxScaleVal = maxScaleMatch ? parseFloat(maxScaleMatch[1]) : null;
+          if (/user-scalable\s*=\s*(no|0)/.test(content) || (maxScaleVal !== null && maxScaleVal < 2)) {
+            addFinding(
+              "9.1.4.4 (WCAG 1.4.4)",
+              "Critical",
+              12,
+              "Pinch-to-zoom disabled in viewport meta tag",
+              "Found: " + snippetOf(meta) + ". Blocking 200% zoom violates low-vision resizing requirements.",
+              '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+            );
+          }
+        });
+
+        // 4. 9.1.1.1 Images missing alt or using filename as alt
+        var imgs = doc.querySelectorAll("img");
+        var missingAltSnippets = [];
+        var filenameAltSnippets = [];
+        imgs.forEach(function (img) {
+          if (!img.hasAttribute("alt")) {
+            missingAltSnippets.push(snippetOf(img));
+          } else {
+            var altVal = (img.getAttribute("alt") || "").trim();
+            if (altVal !== "" && (/(\.(png|jpe?g|webp|gif|svg|avif)$|^img[-_]?\d+)/i.test(altVal))) {
+              filenameAltSnippets.push(snippetOf(img));
+            }
+          }
+        });
+        if (missingAltSnippets.length > 0) {
+          addFinding(
+            "9.1.1.1 (WCAG 1.1.1)",
+            "Critical",
+            10,
+            missingAltSnippets.length + " image(s) missing alt attribute",
+            "Example: " + missingAltSnippets[0],
+            '<img src="product.jpg" alt="Descriptive product text"> <!-- or alt="" if decorative -->'
+          );
+        }
+        if (filenameAltSnippets.length > 0) {
+          addFinding(
+            "9.1.1.1 (WCAG 1.1.1)",
+            "Serious",
+            7,
+            filenameAltSnippets.length + " image(s) use raw filename as alt text",
+            "Example: " + filenameAltSnippets[0],
+            '<img src="brand_logo.png" alt="Acme Brand logo">'
+          );
+        }
+
+        // 5. 9.1.3.1 / 9.3.3.2 Form controls missing labels
+        var controls = doc.querySelectorAll("input, select, textarea");
+        var unlabeledControls = [];
+        var missingAutocomplete = [];
+        var identityNames = /(email|e-mail|tel|phone|mobile|name|fname|lname|given|family|address|street|postal|zip|city|country|cc-|card)/i;
+
+        controls.forEach(function (ctrl) {
+          var tag = ctrl.tagName.toLowerCase();
+          var type = (ctrl.getAttribute("type") || "text").toLowerCase();
+          if (tag === "input" && (type === "hidden" || type === "submit" || type === "button" || type === "reset" || type === "image")) {
+            return;
+          }
+          if (!hasAssociatedLabel(ctrl, doc)) {
+            unlabeledControls.push(snippetOf(ctrl));
+          }
+          // 6. 9.1.3.5 Autocomplete on identity/contact inputs
+          var nameAttr = (ctrl.getAttribute("name") || "") + " " + (ctrl.getAttribute("id") || "");
+          var isIdentityType = (type === "email" || type === "tel");
+          if ((isIdentityType || identityNames.test(nameAttr)) && (!ctrl.hasAttribute("autocomplete") || ctrl.getAttribute("autocomplete").trim() === "")) {
+            missingAutocomplete.push(snippetOf(ctrl));
+          }
+        });
+
+        if (unlabeledControls.length > 0) {
+          addFinding(
+            "9.1.3.1 / 9.3.3.2",
+            "Critical",
+            12,
+            unlabeledControls.length + " form field(s) missing accessible label",
+            "Placeholders are not labels. Example: " + unlabeledControls[0],
+            '<label for="email">Email address</label>\n<input id="email" type="email" name="email">'
+          );
+        }
+
+        if (missingAutocomplete.length > 0) {
+          addFinding(
+            "9.1.3.5 (WCAG 1.3.5)",
+            "Moderate",
+            6,
+            missingAutocomplete.length + " identity/contact input(s) missing autocomplete",
+            "Autofill tokens aid cognitive and motor accessibility. Example: " + missingAutocomplete[0],
+            '<input id="email" type="email" name="email" autocomplete="email">'
+          );
+        }
+
+        // 7. 9.4.1.2 Empty buttons & iframe missing title
+        var buttons = doc.querySelectorAll("button");
+        var emptyButtons = [];
+        buttons.forEach(function (btn) {
+          var text = btn.textContent.replace(/\s+/g, "").trim();
+          var hasAria = (btn.getAttribute("aria-label") || "").trim() !== "" || (btn.getAttribute("aria-labelledby") || "").trim() !== "";
+          var imgWithAlt = btn.querySelector("img[alt]:not([alt=''])");
+          if (text === "" && !hasAria && !imgWithAlt) {
+            emptyButtons.push(snippetOf(btn));
+          }
+        });
+        if (emptyButtons.length > 0) {
+          addFinding(
+            "9.4.1.2 (WCAG 4.1.2)",
+            "Critical",
+            10,
+            emptyButtons.length + " empty icon button(s) without accessible name",
+            "Screen readers announce only 'button'. Example: " + emptyButtons[0],
+            '<button type="button" aria-label="Open shopping cart"><svg aria-hidden="true">...</svg></button>'
+          );
+        }
+
+        var iframes = doc.querySelectorAll("iframe");
+        var untitledIframes = [];
+        iframes.forEach(function (frame) {
+          var t = (frame.getAttribute("title") || "").trim();
+          var a = (frame.getAttribute("aria-label") || "").trim();
+          if (t === "" && a === "") {
+            untitledIframes.push(snippetOf(frame));
+          }
+        });
+        if (untitledIframes.length > 0) {
+          addFinding(
+            "9.4.1.2 (WCAG 4.1.2)",
+            "Serious",
+            7,
+            untitledIframes.length + " <iframe> element(s) missing title attribute",
+            "Example: " + untitledIframes[0],
+            '<iframe src="..." title="3D Secure Payment Verification"></iframe>'
+          );
+        }
+
+        // 8. 9.2.4.4 Vague link text
+        var vagueRegex = /^(click here|here|read more|learn more|more|link|details|view)$/i;
+        var links = doc.querySelectorAll("a[href]");
+        var vagueLinks = [];
+        links.forEach(function (a) {
+          var linkText = a.textContent.replace(/\s+/g, " ").trim();
+          var hasAria = (a.getAttribute("aria-label") || "").trim() !== "" || (a.getAttribute("aria-labelledby") || "").trim() !== "";
+          if (!hasAria && vagueRegex.test(linkText)) {
+            vagueLinks.push(snippetOf(a));
+          }
+        });
+        if (vagueLinks.length > 0) {
+          addFinding(
+            "9.2.4.4 (WCAG 2.4.4)",
+            "Moderate",
+            6,
+            vagueLinks.length + " link(s) with vague text ('click here' / 'more')",
+            "Links read out of context must describe their destination. Example: " + vagueLinks[0],
+            '<a href="/shipping">Review EU shipping and return policy</a>'
+          );
+        }
+
+        // 9. 9.2.4.6 Heading order & H1 check
+        var headings = doc.querySelectorAll("h1, h2, h3, h4, h5, h6");
+        var hasH1 = doc.querySelector("h1") !== null;
+        var skippedHeadingDetail = "";
+        var prevLevel = 0;
+        headings.forEach(function (h) {
+          var lvl = parseInt(h.tagName.slice(1), 10);
+          if (prevLevel > 0 && lvl - prevLevel > 1 && skippedHeadingDetail === "") {
+            skippedHeadingDetail = "Skipped from <h" + prevLevel + "> directly to <h" + lvl + "> (" + h.textContent.trim() + ").";
+          }
+          prevLevel = lvl;
+        });
+        if (!hasH1) {
+          addFinding(
+            "9.2.4.6 / 9.1.3.1",
+            "Serious",
+            8,
+            "Missing primary <h1> heading",
+            "Every page needs a primary <h1> landmark heading describing its core purpose.",
+            "<h1>Express Storefront Checkout</h1>"
+          );
+        } else if (skippedHeadingDetail !== "") {
+          addFinding(
+            "9.2.4.6 (WCAG 2.4.6)",
+            "Serious",
+            7,
+            "Skipped heading hierarchy level",
+            skippedHeadingDetail,
+            "<h2>Contact &amp; Payment Details</h2> <!-- Maintain sequential h1 -> h2 -> h3 -->"
+          );
+        }
+
+        // 10. 9.2.4.1 Main landmark & skip link
+        var hasMain = doc.querySelector('main, [role="main"]') !== null;
+        var hasSkipLink = false;
+        var firstLinks = doc.querySelectorAll('a[href^="#"]');
+        firstLinks.forEach(function (a) {
+          if (/skip|main|content/i.test(a.textContent + " " + (a.getAttribute("href") || ""))) {
+            hasSkipLink = true;
+          }
+        });
+        var hasHeaderOrNav = doc.querySelector("header, nav") !== null;
+        if (!hasMain || (hasHeaderOrNav && !hasSkipLink)) {
+          var missingParts = [];
+          if (!hasMain) missingParts.push("<main> landmark");
+          if (hasHeaderOrNav && !hasSkipLink) missingParts.push("skip-to-content link");
+          addFinding(
+            "9.2.4.1 (WCAG 2.4.1)",
+            "Serious",
+            8,
+            "Missing " + missingParts.join(" and "),
+            "Keyboard users need a skip link and <main> landmark to bypass repeated navigation.",
+            '<a class="skip-link" href="#main-content">Skip to main content</a>\n<main id="main-content">...</main>'
+          );
+        }
+
+        // 11. 9.1.3.1 Tables missing <th>
+        var tables = doc.querySelectorAll("table");
+        var tablesNoTh = [];
+        tables.forEach(function (tbl) {
+          var role = (tbl.getAttribute("role") || "").toLowerCase();
+          if (role === "presentation" || role === "none") return;
+          if (!tbl.querySelector("th")) {
+            tablesNoTh.push(snippetOf(tbl));
+          }
+        });
+        if (tablesNoTh.length > 0) {
+          addFinding(
+            "9.1.3.1 (Tables)",
+            "Serious",
+            7,
+            tablesNoTh.length + " data <table> missing <th> header cells",
+            "Screen readers rely on <th scope='col'> or <th scope='row'> to associate values with headers.",
+            '<thead><tr><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>'
+          );
+        }
+
+        // 12. 9.1.4.2 / 9.1.2.2 Media autoplay / missing captions
+        var mediaEls = doc.querySelectorAll("video, audio");
+        var mediaIssues = [];
+        mediaEls.forEach(function (m) {
+          var tag = m.tagName.toLowerCase();
+          var hasAutoplay = m.hasAttribute("autoplay") && !m.hasAttribute("muted");
+          var missingCaptions = tag === "video" && !m.querySelector('track[kind="captions"], track[kind="subtitles"]');
+          if (hasAutoplay || missingCaptions) {
+            mediaIssues.push(snippetOf(m));
+          }
+        });
+        if (mediaIssues.length > 0) {
+          addFinding(
+            "9.1.4.2 / 9.1.2.2",
+            "Serious",
+            8,
+            mediaIssues.length + " media element(s) with unmuted autoplay or missing captions",
+            "Example: " + mediaIssues[0],
+            '<video controls muted><track kind="captions" src="captions.vtt" srclang="en" label="English"></video>'
+          );
+        }
+
+        // 13. 9.2.4.3 Positive tabindex
+        var positiveTab = [];
+        doc.querySelectorAll("[tabindex]").forEach(function (el) {
+          var val = parseInt(el.getAttribute("tabindex"), 10);
+          if (!isNaN(val) && val > 0) {
+            positiveTab.push(snippetOf(el));
+          }
+        });
+        if (positiveTab.length > 0) {
+          addFinding(
+            "9.2.4.3 (WCAG 2.4.3)",
+            "Moderate",
+            5,
+            positiveTab.length + " element(s) with positive tabindex (> 0)",
+            "Positive tabindex breaks natural DOM focus order. Example: " + positiveTab[0],
+            '<!-- Remove tabindex="2" and rely on natural DOM order -->'
+          );
+        }
+
+        // 14. 9.2.4.7 Focus outline suppression
+        var outlineSuppressed = false;
+        doc.querySelectorAll("style").forEach(function (st) {
+          if (/outline\s*:\s*(none|0)\b/i.test(st.textContent)) {
+            outlineSuppressed = true;
+          }
+        });
+        doc.querySelectorAll("[style]").forEach(function (el) {
+          if (/outline\s*:\s*(none|0)\b/i.test(el.getAttribute("style") || "")) {
+            outlineSuppressed = true;
+          }
+        });
+        if (outlineSuppressed) {
+          addFinding(
+            "9.2.4.7 (WCAG 2.4.7)",
+            "Serious",
+            8,
+            "Keyboard focus outline suppressed (outline: none / 0)",
+            "Removing focus rings without a high-contrast replacement leaves keyboard users stranded.",
+            ":focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }"
+          );
+        }
+
+        var totalPenalty = 0;
+        var counts = { Critical: 0, Serious: 0, Moderate: 0 };
+        findings.forEach(function (f) {
+          totalPenalty += f.penalty;
+          counts[f.severity] = (counts[f.severity] || 0) + 1;
+        });
+
+        var score = Math.max(0, Math.min(100, 100 - totalPenalty));
+        var status = "Automated Checks Passed";
+        var badgeClass = "badge-pass";
+        if (score < 60 || counts.Critical > 0) {
+          status = "Non-Conformant (High Risk)";
+          badgeClass = "badge-critical";
+        } else if (score < 90) {
+          status = "Partial Conformance";
+          badgeClass = "badge-moderate";
+        }
+
+        return {
+          score: score,
+          status: status,
+          badgeClass: badgeClass,
+          counts: counts,
+          findings: findings
+        };
+      }
+
+      function renderResults(res) {
+        lastScanResult = res;
+        scoreValueEl.textContent = res.score + " / 100";
+        scoreBarEl.style.width = res.score + "%";
+
+        if (res.score >= 90 && res.counts.Critical === 0) {
+          scoreBarEl.style.backgroundColor = "var(--emerald-600)";
+        } else if (res.score >= 60 && res.counts.Critical === 0) {
+          scoreBarEl.style.backgroundColor = "var(--amber-700)";
+        } else {
+          scoreBarEl.style.backgroundColor = "var(--crimson-600)";
+        }
+
+        conformanceBadgeEl.className = "badge " + res.badgeClass;
+        conformanceBadgeEl.textContent = res.status;
+        countCriticalEl.textContent = String(res.counts.Critical);
+        countSeriousEl.textContent = String(res.counts.Serious);
+        countModerateEl.textContent = String(res.counts.Moderate);
+
+        if (res.findings.length === 0) {
+          violationsTbody.innerHTML = [
+            "<tr>",
+            '  <td><strong>All 14 Checks</strong></td>',
+            '  <td><span class="badge badge-pass">Pass</span></td>',
+            "  <td><strong>0 deterministic EN 301 549 issues detected.</strong><br><span style=\"color:var(--slate-600);\">Proceed to manual keyboard &amp; screen-reader verification.</span></td>",
+            "  <td>No automated DOM remediations required.</td>",
+            "</tr>"
+          ].join("");
+        } else {
+          violationsTbody.innerHTML = res.findings.map(function (item) {
+            var sevBadge = item.severity === "Critical"
+              ? "badge-critical"
+              : (item.severity === "Serious" ? "badge-serious" : "badge-moderate");
+            return [
+              "<tr>",
+              "  <td><strong>" + escapeHtml(item.clause) + "</strong></td>",
+              '  <td><span class="badge ' + sevBadge + '">' + escapeHtml(item.severity) + "</span></td>",
+              "  <td><strong>" + escapeHtml(item.title) + "</strong><br><span style=\"color:var(--slate-600);\">" + escapeHtml(item.detail) + "</span></td>",
+              '  <td><code class="remediation-code">' + escapeHtml(item.fixCode) + "</code></td>",
+              "</tr>"
+            ].join("");
+          }).join("");
+        }
+
+        liveStatusEl.textContent = "Scan complete. EAA Readiness Score: " + res.score + " out of 100. " + res.findings.length + " issue groups found.";
+        renderWhiteLabelPreview();
+      }
+
+      function renderWhiteLabelPreview() {
+        var agency = (agencyInput.value || "").trim() || "Your Agency Name";
+        var client = (clientInput.value || "").trim() || "client-domain.eu";
+        var res = lastScanResult || { score: 0, status: "Pending", badgeClass: "badge-moderate", findings: [] };
+
+        document.getElementById("preview-agency-display").textContent = agency;
+        document.getElementById("preview-client-display").textContent = client;
+        document.getElementById("annex-client-display").textContent = client;
+        document.getElementById("annex-quote-client").textContent = client;
+        document.getElementById("annex-status-display").textContent = res.status;
+        document.getElementById("annex-quote-score").textContent = res.score + "/100";
+        document.getElementById("annex-quote-issues").textContent = String(res.findings.length);
+        document.getElementById("annex-date-display").textContent = new Date().toISOString().slice(0, 10);
+
+        var scorePill = document.getElementById("preview-score-pill");
+        scorePill.className = "badge " + res.badgeClass;
+        scorePill.textContent = "Score: " + res.score + "/100";
+
+        document.getElementById("preview-summary-text").textContent =
+          res.findings.length === 0
+            ? "All 14 deterministic EN 301 549 checks passed."
+            : res.findings.length + " EN 301 549 rule group(s) require remediation prior to EU EAA sign-off.";
+
+        var topList = document.getElementById("preview-top-findings");
+        if (res.findings.length === 0) {
+          topList.innerHTML = "<li>0 automated blockers detected — ready for manual AT sign-off.</li>";
+        } else {
+          topList.innerHTML = res.findings.slice(0, 2).map(function (f) {
+            return "<li><strong>[" + escapeHtml(f.severity) + "] " + escapeHtml(f.clause) + ":</strong> " + escapeHtml(f.title) + "</li>";
+          }).join("");
+        }
+      }
+
+      // Event bindings for scanner
+      btnScan.addEventListener("click", function () {
+        renderResults(runEaaScan(htmlInput.value));
+      });
+
+      btnDefective.addEventListener("click", function () {
+        htmlInput.value = DEFECTIVE_DEMO_HTML;
+        renderResults(runEaaScan(htmlInput.value));
+      });
+
+      btnCompliant.addEventListener("click", function () {
+        htmlInput.value = COMPLIANT_DEMO_HTML;
+        renderResults(runEaaScan(htmlInput.value));
+      });
+
+      agencyInput.addEventListener("input", renderWhiteLabelPreview);
+      clientInput.addEventListener("input", renderWhiteLabelPreview);
+
+      // Copy CLI button
+      var btnCopyCli = document.getElementById("btn-copy-cli");
+      var cliText = document.getElementById("cli-command-text").textContent;
+      btnCopyCli.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cliText).then(function () {
+            btnCopyCli.textContent = "Copied!";
+            setTimeout(function () { btnCopyCli.textContent = "Copy Command"; }, 1800);
+          });
+        }
+      });
+
+      // Safe Checkout Handler & Accessible Modal
+      var modal = document.getElementById("checkout-modal");
+      var modalCloseBtn = document.getElementById("modal-close-btn");
+      var modalOkBtn = document.getElementById("modal-ok-btn");
+      var modalTierLabel = document.getElementById("modal-tier-label");
+      var lastTriggerEl = null;
+
+      function openCheckoutModal(tierName, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        modalTierLabel.textContent = tierName;
+        modal.hidden = false;
+        modalCloseBtn.focus();
+      }
+
+      function closeCheckoutModal() {
+        modal.hidden = true;
+        if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+          lastTriggerEl.focus();
+        }
+      }
+
+      modalCloseBtn.addEventListener("click", closeCheckoutModal);
+      modalOkBtn.addEventListener("click", closeCheckoutModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeCheckoutModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !modal.hidden) {
+          closeCheckoutModal();
+        }
+      });
+
+      var cfg = window.EAA_SHIELD_CONFIG || {};
+      var repoLink = document.getElementById("footer-repo-link");
+      if (repoLink && cfg.repoUrl) {
+        repoLink.setAttribute("href", cfg.repoUrl);
+      }
+
+      document.querySelectorAll(".js-checkout-trigger").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tier = btn.getAttribute("data-tier");
+          var targetUrl = tier === "agency" ? cfg.agencyCheckoutUrl : cfg.proCheckoutUrl;
+          var label = tier === "agency" ? "Agency Unlimited White-Label Kit ($59)" : "Pro Kit ($29)";
+
+          if (!targetUrl || targetUrl === "#pending-setup" || targetUrl.trim() === "") {
+            openCheckoutModal(label, btn);
+            return;
+          }
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        });
+      });
+
+      // Initial load: populate Defective Checkout Demo and run live scan immediately
+      htmlInput.value = DEFECTIVE_DEMO_HTML;
+      renderResults(runEaaScan(htmlInput.value));
+    })();
+  </script>
+</body>
+</html>
