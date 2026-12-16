@@ -4,19 +4,9 @@
 
 ---
 
-## INBOX-001：設定 Gumroad $0 收款結帳連結（單一平台）— 【最優先】
-- **原因**：建立收款帳戶涉及個人／公司 KYC 驗證與綁定出金方式，代理無權代辦。已按決策統一單用 **Gumroad**（$0 月費、自帶 Discover 搜尋流量及自動代扣歐盟 VAT）。
-- **操作步驟**：
-  1. 登入或註冊 **Gumroad**。
-  2. 建立產品（上架文案與封面圖 `docs/cover-gumroad.svg` 已備妥於 `scratch/distribution_drafts.md`）：
-     - **Pro Kit ($29)**：上載 `dist/eaa-shield-pro-kit-v1.0.0.zip`
-     - **Agency Unlimited White-Label Kit ($59)**：上載同一 `dist/eaa-shield-pro-kit-v1.0.0.zip`（連商業白牌授權）
-  3. 複製 `.env.example` 為本地 `.env`，填入實際公開結帳網址：
-     ```dotenv
-     CHECKOUT_URL_PRO=https://...
-     CHECKOUT_URL_AGENCY=https://...
-     ```
-  4. 填好後通知代理，代理會執行 `python src/autonomy_loop.py --sync-checkout` 自動把連結寫入靜態網頁。
+## INBOX-001：設定 Gumroad $0 收款結帳連結（單一平台）— 【已完成 ✅】
+- 已於 Gumroad 發佈 `https://rodmankkk.gumroad.com/l/hzropv`（$29 Pro Kit ＋ $59 Agency White-Label Kit，雙版本均已上載 `eaa-shield-pro-kit-v1.0.0.zip`）。
+- 已自動將兩條正式結帳連結寫入 `.env` 並透過 `--sync-checkout` 同步至 `docs/checkout-config.js`。
 
 ## INBOX-002：GitHub 公開託管與 Release — 【已完成 ✅】
 - 已自動建立公開儲存庫 `https://github.com/rodman682262/eaa-shield`、啟用 GitHub Pages（`https://rodman682262.github.io/eaa-shield/`）、發佈 `v1.0.0` Release，並寫入 `.env` 的 `PUBLIC_LANDING_URL`。
